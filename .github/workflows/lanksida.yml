@@ -1,0 +1,22 @@
+name: Länksidan
+on:
+  workflow_dispatch: {inputs: {tvinga: {type: boolean, default: true, description: Hämta direkt}}}
+  schedule: [{cron: "7,17,27,37,47,57 * * * *"}]
+permissions: {contents: write}
+concurrency: {group: lanksida, cancel-in-progress: false}
+jobs:
+  sida:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Bygg och lägg ut
+        env: {TVINGA: "${{ inputs.tvinga || false }}"}
+        run: |
+          pip install -q numpy soundfile pillow
+          git fetch -q --depth 1 origin gh-pages && git worktree add -q sida FETCH_HEAD
+          python lanksida.py sida
+          cd sida && git add index.html lage.json
+          git diff --cached --quiet && exit 0
+          git -c user.name=studio -c user.email=studio@users.noreply.github.com commit -qm "länksidan"
+          git push -q origin HEAD:gh-pages
