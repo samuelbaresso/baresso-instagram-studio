@@ -59,7 +59,7 @@ def produktbilder(m):
     ut = {}
     for i in {str(p) for q in m['bilder'] for p in q.get('produkter', [])}:
         if os.environ.get('BILDER') == 'natet':
-            adress = (m.get('bildadresser') or {}).get(i, '')
+            adress = {**json.load(open(f'{HAR}/bildadresser.json')), **(m.get('bildadresser') or {})}.get(i, '')
             assert re.fullmatch(r'https://www\.baressoshop\.se/img/p/[\d/]+\.(webp|jpg|png)', adress), 'Bilden måste komma från baressoshop.se'
             r = urllib.request.Request(adress, headers={'User-Agent': 'Baresso-studio'})
             im = forbered(Image.open(io.BytesIO(urllib.request.urlopen(r, timeout=30).read())))
