@@ -1,11 +1,11 @@
 {
  "format": "story",
+ "look": "block",
  "produktinlagg": true,
  "bilder": [
   {
-   "typ": "kort",
-   "stil": "mjuk",
-   "rubrik": "En olja gjord för lockar",
+   "typ": "halv",
+   "rubrik": "En olja för *lockar*",
    "klipp": [
     [
      7626945,

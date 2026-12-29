@@ -1,11 +1,13 @@
 {
  "format": "inlagg",
+ "look": "block",
  "produktinlagg": false,
  "bilder": [
   {
-   "typ": "foto",
-   "stil": "mjuk",
-   "rubrik": "Tre vanor som sliter på håret",
+   "typ": "siffra",
+   "siffra": "3",
+   "ton": "sand",
+   "rubrik": "vanor som *sliter*",
    "text": "Svep och se om du känner igen dig.",
    "klipp": [
     [

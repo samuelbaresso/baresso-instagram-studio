@@ -17,6 +17,8 @@
 .pn{position:absolute;text-align:center;font:700 31px/1.3 Manrope}.pn b{display:block;font:600 46px/1.25 Antonio;text-transform:uppercase}
 .et{position:absolute;font:700 38px/1.2 Manrope;background:#fff;color:#0b0b0b;padding:14px 22px 16px}
 .cap{position:absolute;left:90px;right:150px;text-align:center;font:700 70px/1.42 Manrope;letter-spacing:-.025em;color:#fff;text-wrap:balance}
+.sf{position:absolute;left:0;right:0;text-align:center;font-family:Antonio;font-weight:600;line-height:1.02;color:transparent;background-size:cover;-webkit-background-clip:text;background-clip:text}
+.ren span{background:none!important;text-shadow:0 0 26px rgba(0,0,0,.75),0 3px 8px rgba(0,0,0,.65)}.ren{font-size:80px!important;line-height:1.18!important}.ljus span{background:#f1d4e5!important;color:#0b0b0b}
 .cap span{background:#0b0b0b;padding:.03em .28em .07em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 </style><div id=y></div><script>
 const Y=document.getElementById('y');let H=1350,P={},B={},hog=false;
@@ -42,9 +44,13 @@ const typer={
  // Bild i halva bredden, text i den andra
  sida(q){foto(q,{left:540,top:0,width:540,height:H});logga({left:64,top:T()});const h=rub(q,{right:580,top:H*.3},104,H*.42);txt(q,{right:580,top:H*.3+h.offsetHeight+26})},
  // Produktkort över en bild
- kort(q){foto(q,{left:0,top:0,width:1080,height:H});e('div','sk','',{background:'rgba(0,0,0,.18)'});const kh=hog?900:800,y=hog?620:H-64-kh;Y.style.color='#fff';Y.style.setProperty('--a','#fff');e('div','sk','',{background:'linear-gradient(180deg,rgba(0,0,0,.62),rgba(0,0,0,0) 46%)'});logga({left:64,top:T()});rub(q,{top:T()+84},hog?130:112,y-T()-84-30);produkter(q,{left:64,top:y,width:952,height:kh})},
+ kort(q){foto(q,{left:0,top:0,width:1080,height:H});e('div','sk','',{background:'rgba(0,0,0,.18)'});const kh=hog?730:800,y=hog?620:H-64-kh;Y.style.color='#fff';Y.style.setProperty('--a','#fff');e('div','sk','',{background:'linear-gradient(180deg,rgba(0,0,0,.62),rgba(0,0,0,0) 46%)'});logga({left:64,top:T()});rub(q,{top:T()+84},hog?130:112,y-T()-84-30);produkter(q,{left:64,top:y,width:952,height:kh})},
  // Bara produkt på vitt med stort luftigt utrymme
  vitt(q){Y.className=Y.className.replace(/vit|svart|sand|rosa|cerise/,'vit');logga({left:64,top:T()});const h=rub(q,{top:T()+92},hog?160:124,hog?460:320);const p=txt(q,{top:T()+92+h.offsetHeight+18});const y=(p?p.offsetTop+p.offsetHeight:h.offsetTop+h.offsetHeight)+24;produkter(q,{left:64,top:y,width:952,height:N()-y})},
+ // Bild upptill, produkten på vitt under
+ halv(q){Y.className=Y.className.replace(/vit|svart|sand|rosa|cerise/,'vit');const d=hog?580:500;foto(q,{left:0,top:0,width:1080,height:d});logga({left:64,top:T()},'#fff');const h=rub(q,{top:d+36},hog?120:92,hog?150:120);produkter(q,{left:64,top:d+36+h.offsetHeight+6,width:952,height:(hog?1390:N())-d-42-h.offsetHeight})},
+ // Jättesiffra fylld med en bild
+ siffra(q){logga({left:64,top:T()});const s=e('div','sf',q.siffra,{backgroundImage:`url(${B[q.klipp[0].join('@')]})`,height:H*.62+'px',top:T()+40+'px',fontSize:H*.6+'px',backgroundPosition:q.fokus||'50% 40%'});const p=txt(q,{}),h=rub(q,{},130,300);let y=N();if(p){y-=p.offsetHeight;p.style.top=y+'px';y-=18}h.style.top=y-h.offsetHeight+'px'},
  // Fyra bilder med etikett
  rutnat(q){const t=T()+76;logga({left:64,top:T()});const h=rub(q,{top:t},118,250);const y=t+h.offsetHeight+34,b=470,hh=(N()-y-12)/2;q.klipp.forEach((_,i)=>{const o={left:64+(i%2)*(b+12),top:y+(i>1?hh+12:0),width:b,height:hh};foto(q,o,i);e('div','et',q.etiketter[i],px({left:o.left,top:o.top+o.height-70}))})},
 };
@@ -53,8 +59,8 @@ window.rita=async(q,format,prod,bilder)=>{P=prod;B=bilder;hog=format!=='inlagg';
 // Genomskinliga lager till filmerna
 window.lager=async q=>{hog=true;H=1920;Y.innerHTML='';Y.style.cssText='';Y.className='hog genom';for(const f of['600 100px Antonio','700 40px Manrope'])await document.fonts.load(f,'ÅÄÖabc');
  if(q.logga)logga({left:64,top:260});
- if(q.rubrik){e('div','sk','',{background:'linear-gradient(180deg,rgba(0,0,0,.72),rgba(0,0,0,.55) 38%,rgba(0,0,0,0) 62%)',zIndex:-1});rub(q,{top:350,right:110},190,620)}
- if(q.cap)e('div','cap','<span>'+text(q.cap)+'</span>',{bottom:'520px'});
+ if(q.rubrik){e('div','sk','',{background:'linear-gradient(180deg,rgba(0,0,0,.72),rgba(0,0,0,.55) 38%,rgba(0,0,0,0) 62%)',zIndex:-1});rub(q,{top:q.stil==='mjuk'?420:350,right:110},q.stil==='mjuk'?128:190,620)}
+ if(q.look==='ren'&&q.cap)e('div','sk','',{background:'linear-gradient(180deg,rgba(0,0,0,0) 56%,rgba(0,0,0,.5) 66%,rgba(0,0,0,.5))',zIndex:-1});if(q.cap)e('div','cap '+(q.look||''),'<span>'+text(q.cap)+'</span>',{bottom:'520px'});
  if(q.produkter){P=q.bilder;produkter(q,{left:64,top:380,width:952,height:790})}
  await Promise.all([...document.images].map(i=>i.decode()));return kolla()};
 function kolla(){const fel=[],R=x=>x.getBoundingClientRect(),yta=[...Y.querySelectorAll('.h,.p,.cap,.pk')];

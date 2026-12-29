@@ -1,5 +1,6 @@
 {
  "format": "inlagg",
+ "look": "block",
  "produktinlagg": true,
  "bilder": [
   {
@@ -51,9 +52,8 @@
    ]
   },
   {
-   "typ": "kort",
-   "stil": "mjuk",
-   "rubrik": "Lockigt?|Ge det glans.",
+   "typ": "halv",
+   "rubrik": "Lockigt? Ge det glans.",
    "klipp": [
     [
      7049300,
@@ -87,9 +87,8 @@
    ]
   },
   {
-   "typ": "kort",
-   "stil": "mjuk",
-   "rubrik": "Plattar du ofta?|Skydda håret först.",
+   "typ": "halv",
+   "rubrik": "Plattar du? Skydda först.",
    "klipp": [
     [
      7440200,

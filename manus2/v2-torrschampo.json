@@ -1,5 +1,6 @@
 {
  "format": "reel",
+ "look": "ren",
  "produktinlagg": true,
  "scener": [
   {
@@ -7,7 +8,8 @@
     9474122,
     0
    ],
-   "rubrik": "Du borstar|*för tidigt*",
+   "stil": "mjuk",
+   "rubrik": "Du borstar *för tidigt*",
    "tal": "Sprayar du torrschampo och borstar direkt? Då hinner det inte göra jobbet."
   },
   {

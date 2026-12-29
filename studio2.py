@@ -8,7 +8,8 @@ from gor import SR, uri
 
 HAR = os.path.dirname(os.path.abspath(__file__))
 ARB = os.environ.get('ARBETSMAPP', f'{HAR}/arbete')
-TYPER = {'foto', 'delad', 'ram', 'sida', 'kort', 'vitt', 'rutnat'}
+TYPER = {'foto', 'delad', 'ram', 'sida', 'kort', 'vitt', 'rutnat', 'halv', 'siffra'}
+LOOK = {'block', 'ren', 'ljus'}
 UTTAL = [(r'\bbaressoshop\.se\b', 'baresso shop punkt se'), (r'\bghd\b', 'g h d'), (r'\bKérastase\b', 'Kerastas'), (r'\bWella SP\b', 'Wella s p')]
 LUGNA = {'curious', 'warmly', 'friendly'}
 
@@ -28,10 +29,30 @@ def kolla(m):
         for i, s in enumerate(q, 1):
             if s['typ'] not in TYPER: fel.append(f'bild {i}: okänd typ')
             if any(str(k[0]) not in filmklipp.KLIPP for k in s.get('klipp', [])): fel.append(f'bild {i}: okänt klipp')
-        # Variation: högst hälften av bilderna får ha rosa eller cerise yta
-        if len(q) > 1 and sum(s.get('ton') in ('rosa', 'cerise') and s['typ'] not in ('foto', 'kort', 'vitt') for s in q) > len(q) / 2: fel.append('för mycket rosa')
+        # Samma upplägg får inte ligga tre bilder i rad
+        if any(q[i]['typ'] == q[i + 1]['typ'] == q[i + 2]['typ'] for i in range(len(q) - 2)): fel.append('samma upplägg tre gånger i rad')
     for i, s in enumerate(q, 1):
         fel += [f'del {i}: {f}' for f in gor.granska_text(s.get('rubrik', ''), s.get('text', ''), s.get('tal', ''))]
+    return fel
+
+
+def signatur(p):
+    """Det en följare känner igen i flödet: första bildens upplägg, typsnitt och yta, eller filmens stil."""
+    s = (p.get('bilder') or p['scener'])[0]
+    return (p['format'], s.get('typ', p.get('look', 'block')), s.get('stil', 'versal'), s.get('ton', ''))
+
+
+def variation(poster):
+    """Folk tröttnar på inlägg som liknar varandra (Tomas 2026-12-29). Jämför varje inlägg med de tre närmast före i samma format,
+    och kräver att samma klipp aldrig öppnar två inlägg."""
+    fel, oppnar = [], {}
+    P = sorted(poster, key=lambda p: p['datum'])
+    for i, p in enumerate(P):
+        fore = [x for x in P[:i] if (x['format'] == 'story') == (p['format'] == 'story')][-3:]
+        fel += [f"{p['id']} liknar {x['id']}" for x in fore if signatur(x) == signatur(p)]
+        k = str((p.get('bilder') or p['scener'])[0].get('klipp', [['-']])[0])
+        if k in oppnar: fel.append(f"{p['id']} öppnar med samma klipp som {oppnar[k]}")
+        oppnar[k] = p['id']
     return fel
 
 
@@ -136,7 +157,7 @@ def reel(m, ut):
             tot, t = sum(map(len, d)), s['fore']
             for j, c in enumerate(d):
                 t2 = t + s['rl'] * len(c) / tot
-                pa(lager({'cap': c}, f'{bas}-c{j}.png'), f'between(t,{t:.3f},{(t2 if j < len(d) - 1 else L) - .001:.3f})')
+                pa(lager({'cap': c, 'look': m.get('look')}, f'{bas}-c{j}.png'), f'between(t,{t:.3f},{(t2 if j < len(d) - 1 else L) - .001:.3f})')
                 t = t2
             subprocess.run(['ffmpeg', '-y', '-v', 'error', *inn, '-filter_complex', ';'.join(f) + f';[{nu}]format=yuv420p[ut]', '-map', '[ut]', '-t', f'{L}', '-r', '30', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '19', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', bas + '.mp4'], check=True)
             filer.append(os.path.abspath(bas + '.mp4'))
