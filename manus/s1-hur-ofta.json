@@ -1,0 +1,25 @@
+{
+ "format": "story",
+ "bilder": [
+  {
+   "typ": "omslag",
+   "rubrik": "Hur ofta ska|*du tvätta?*",
+   "text": "Tänk efter innan du går vidare.",
+   "ton": "rosa"
+  },
+  {
+   "typ": "steg",
+   "nr": "",
+   "rubrik": "Så ofta som|*håret behöver*",
+   "text": "Fett eller smutsigt hår behöver tvättas oftare. Torrt eller lockigt hår mer sällan.",
+   "ton": "svart"
+  },
+  {
+   "typ": "slut",
+   "rubrik": "Hitta din|*egen rytm*",
+   "text": "Fler hårtips finns i flödet.",
+   "ton": "rosa",
+   "knapp": "Baresso"
+  }
+ ]
+}

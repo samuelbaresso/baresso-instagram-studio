@@ -1,0 +1,26 @@
+{
+ "format": "story",
+ "bilder": [
+  {
+   "typ": "myt",
+   "rubrik": "Så hårt|det går?",
+   "text": "",
+   "ton": "svart",
+   "stryk": true
+  },
+  {
+   "typ": "steg",
+   "nr": "",
+   "rubrik": "Sätt upp|*det lösare*",
+   "text": "Hårt uppsatt hår varje dag kan slita på det.",
+   "ton": "rosa"
+  },
+  {
+   "typ": "slut",
+   "rubrik": "Ge håret|*en paus*",
+   "text": "Utsläppt i kväll?",
+   "ton": "svart",
+   "knapp": "Baresso"
+  }
+ ]
+}

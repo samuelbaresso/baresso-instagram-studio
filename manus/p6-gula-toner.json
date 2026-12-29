@@ -1,0 +1,51 @@
+{
+ "format": "reel",
+ "bilder": [
+  {
+   "typ": "omslag",
+   "rubrik": "Blont hår|*som drar åt gult?*",
+   "text": "",
+   "ton": "vit",
+   "langd": 2.8
+  },
+  {
+   "typ": "steg",
+   "nr": "",
+   "rubrik": "Lila tar|*ut gult*",
+   "text": "Färgerna ligger mitt emot varandra i färgcirkeln.",
+   "ton": "svart",
+   "langd": 3.0
+  },
+  {
+   "typ": "steg",
+   "nr": "",
+   "rubrik": "Bara när|*det behövs*",
+   "text": "Kall blond? En gång i veckan kan räcka.",
+   "ton": "rosa",
+   "langd": 2.8
+  },
+  {
+   "typ": "produkt",
+   "rubrik": "För kalla|*blonda toner*",
+   "text": "",
+   "produkter": [
+    "382938"
+   ],
+   "namn": [
+    [
+     "Wella SP",
+     "Silver Blond Shampoo, 250 ml"
+    ]
+   ],
+   "ton": "vit",
+   "langd": 2.8
+  },
+  {
+   "typ": "slut",
+   "rubrik": "Spara till|*nästa tvätt*",
+   "text": "Länken finns i profilen.",
+   "ton": "svart",
+   "langd": 2.4
+  }
+ ]
+}

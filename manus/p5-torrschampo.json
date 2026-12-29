@@ -1,0 +1,62 @@
+{
+ "format": "inlagg",
+ "bilder": [
+  {
+   "typ": "omslag",
+   "rubrik": "Torrschampo,|*rätt gjort*",
+   "text": "",
+   "ton": "rosa",
+   "produkter": [
+    "395424",
+    "416765"
+   ]
+  },
+  {
+   "typ": "steg",
+   "nr": "1",
+   "rubrik": "Ta lite,|*där det är fett*",
+   "text": "Du kan alltid ta mer. För mycket gör håret torrt och strävt.",
+   "ton": "vit"
+  },
+  {
+   "typ": "steg",
+   "nr": "2",
+   "rubrik": "Vänta.|*Borsta sen*",
+   "text": "Låt det verka så länge som det står på flaskan. Borsta sedan ut det.",
+   "ton": "rosa"
+  },
+  {
+   "typ": "steg",
+   "nr": "3",
+   "rubrik": "Efter två:|*tvätta*",
+   "text": "Torrschampo ersätter inte vatten och schampo.",
+   "ton": "vit"
+  },
+  {
+   "typ": "produkt",
+   "rubrik": "Två|*att välja på*",
+   "text": "",
+   "produkter": [
+    "395424",
+    "416765"
+   ],
+   "namn": [
+    [
+     "Living Proof",
+     "Perfect hair Day, 198 ml"
+    ],
+    [
+     "Amika",
+     "Perk Up, 189 ml"
+    ]
+   ],
+   "ton": "rosa"
+  },
+  {
+   "typ": "slut",
+   "rubrik": "Spara till|*dag två*",
+   "text": "Länken finns i profilen.",
+   "ton": "svart"
+  }
+ ]
+}

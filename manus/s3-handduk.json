@@ -1,0 +1,26 @@
+{
+ "format": "story",
+ "bilder": [
+  {
+   "typ": "myt",
+   "rubrik": "Gnugga håret|torrt?",
+   "text": "",
+   "ton": "rosa",
+   "stryk": true
+  },
+  {
+   "typ": "steg",
+   "nr": "",
+   "rubrik": "Linda|*i stället*",
+   "text": "En handduk eller en t-shirt suger upp vattnet. Gnuggandet kan slita på håret.",
+   "ton": "vit"
+  },
+  {
+   "typ": "slut",
+   "rubrik": "Mjukare|*mot håret*",
+   "text": "Testa efter nästa dusch.",
+   "ton": "svart",
+   "knapp": "Baresso"
+  }
+ ]
+}

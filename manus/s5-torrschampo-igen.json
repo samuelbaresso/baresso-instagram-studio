@@ -1,0 +1,27 @@
+{
+ "format": "story",
+ "bilder": [
+  {
+   "typ": "omslag",
+   "rubrik": "Torrschampo|*igen?*",
+   "text": "",
+   "ton": "rosa",
+   "produkter": [
+    "416765"
+   ]
+  },
+  {
+   "typ": "steg",
+   "nr": "",
+   "rubrik": "En eller två|*gånger*",
+   "text": "Sedan är det dags för vatten och vanligt schampo.",
+   "ton": "svart"
+  },
+  {
+   "typ": "slut",
+   "rubrik": "Tvättdag|*i morgon?*",
+   "text": "Länken finns i profilen.",
+   "ton": "rosa"
+  }
+ ]
+}

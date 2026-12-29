@@ -1,0 +1,125 @@
+<!doctype html><meta charset=utf-8><style>/*TYPSNITT*/
+*{box-sizing:border-box;margin:0}body{background:#000}
+#y{position:relative;width:1080px;height:1350px;overflow:hidden;font-family:Manrope}
+#y.hog{height:1920px}#y.hog p{font-size:54px}#y.hog .et{font-size:40px}#y.hog .et b{font-size:68px}
+.s{position:absolute;inset:0;overflow:hidden;background:var(--b);color:var(--t)}
+.rosa{--b:#f1d4e5;--t:#0b0b0b;--a:#c21f5f;--r:#ee558d}
+.svart{--b:#0b0b0b;--t:#fff;--a:#f1d4e5;--r:#ee558d}
+.vit{--b:#fff;--t:#0b0b0b;--a:#c21f5f;--r:#f1d4e5}
+.cerise{--b:#ee558d;--t:#0b0b0b;--a:#fff;--r:#f1d4e5}
+.lg{position:absolute;left:72px;top:var(--topp);width:196px;height:58px;background:var(--t);-webkit-mask:url(/*LOGGA*/) left/contain no-repeat}
+.nr{position:absolute;right:72px;top:calc(var(--topp) + 6px);font:700 34px Manrope}
+h1{position:absolute;left:72px;right:72px;font:600 170px/1.14 Antonio;text-transform:uppercase;letter-spacing:-.012em}
+h1 .l{display:block;overflow:hidden;white-space:nowrap;padding-top:.09em;margin-top:-.02em}
+h1 i{display:inline-block;font-style:normal;position:relative}h1 .x{color:var(--a)}
+p{position:absolute;left:72px;right:72px;font:700 46px/1.36 Manrope;text-wrap:pretty}
+svg{position:absolute;overflow:visible}svg circle{fill:none;stroke:var(--r)}
+.v{position:absolute;background:#fff;overflow:hidden}.v img{position:absolute;object-fit:contain}
+.st{position:absolute;font:300 760px/1 Antonio;color:var(--r);letter-spacing:-.05em}
+.et{position:absolute;text-align:center;font:700 34px/1.3 Manrope;color:#0b0b0b}.et b{display:block;font:600 56px/1.25 Antonio;text-transform:uppercase}
+.kn{position:absolute;left:72px;font:600 74px/1 Antonio;letter-spacing:.01em;background:var(--t);color:var(--b);padding:32px 44px 38px}
+.str{position:absolute;height:.075em;background:var(--r);left:-1%;width:102%;top:56%;transform-origin:left}
+</style><div id=y></div><script>
+const Y = document.getElementById('y');
+let S = [], F = 'inlagg', P = {}, H = 1350, langd = [];
+const kl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const ut = x => 1 - Math.pow(1 - kl(x), 4);
+const io = x => { x = kl(x); return x < .5 ? 4 * x ** 3 : 1 - Math.pow(-2 * x + 2, 3) / 2 };
+const el = (s, k, kl, h, f) => { const e = document.createElement(k); e.className = kl || ''; if (h != null) e.innerHTML = h; Object.assign(e.style, f || {}); s.append(e); return e };
+// Säkra ytor: Instagram lägger egna knappar överst och nederst på Stories och Reels
+const topp = () => F === 'inlagg' ? 72 : 260;
+const botten = () => F === 'inlagg' ? H - 72 : F === 'reel' ? H - 430 : H - 330;
+
+function rubrik(s, q, top, maxH, max) {
+  const h = el(s, 'h1', '', q.rubrik.split('|').map(r => `<span class="l${r[0] === '*' ? ' x' : ''}"><i>${r.replaceAll('*', '')}</i></span>`).join(''), { top: top + 'px' });
+  let z = max;
+  do { h.style.fontSize = z + 'px'; z -= 2 } while (z > 60 && ([...h.querySelectorAll('i')].some(i => i.offsetWidth > 930) || h.offsetHeight > maxH));
+  return h;
+}
+function txt(s, t, y, hoger = 72) { if (!t) return null; const p = el(s, 'p', '', t, { top: y + 'px', right: hoger + 'px' }); return p }
+function ring(s, cx, cy, r, b) {
+  const e = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  e.style.cssText = `left:${cx - r}px;top:${cy - r}px;width:${2 * r}px;height:${2 * r}px`;
+  e.innerHTML = `<circle cx=${r} cy=${r} r=${r - b / 2} pathLength=1 stroke-dasharray=1.002 stroke-width=${b} transform="rotate(-90 ${r} ${r})" />`;
+  s.append(e); return e.firstChild;
+}
+// Produkten är ett låst lager: hela bilden, på vitt, utan beskärning, färgning eller genomskinlighet
+function hylla(s, y, ids, golv, namn) {
+  const v = el(s, 'div', 'v', '', { left: 0, top: y + 'px', width: '1080px', height: H - y + 'px' });
+  const n = ids.length, b = (1080 - 144) / n, hm = golv - y - 56 - (namn ? 150 : 0);
+  ids.forEach((id, i) => {
+    const m = new Image(); m.src = P[id];
+    Object.assign(m.style, { left: 72 + b * i + 14 + 'px', top: '56px', width: b - 28 + 'px', height: hm + 'px' }); v.append(m);
+    if (namn) el(v, 'div', 'et', `<b>${namn[i][0]}</b>${namn[i][1]}`, { left: 72 + b * i + 'px', width: b + 'px', top: 56 + hm + 14 + 'px' });
+  });
+  return v;
+}
+function bygg(q, i, n) {
+  const s = el(Y, 'div', 's ' + (q.ton || 'rosa')), T = topp(), B = botten(), hog = F !== 'inlagg', y0 = T + 104, pr = q.produkter || [], A = { s, q };
+  s.style.setProperty('--topp', T + 'px'); el(s, 'div', 'lg'); if (!hog && n > 1) el(s, 'div', 'nr', `${i + 1} / ${n}`);
+  const under = (extra = 26) => A.p ? A.p.offsetTop + A.p.offsetHeight : A.r.offsetTop + A.r.offsetHeight + extra;
+  if (q.typ === 'omslag') {
+    if (pr.length) {
+      A.r = rubrik(s, q, y0, hog ? 640 : 520, 330); A.p = txt(s, q.text, y0 + A.r.offsetHeight + 24);
+      A.v = hylla(s, Math.max(under() + 48, H * .44), pr, hog ? B + 40 : H - 56);
+    } else {
+      A.r = rubrik(s, q, y0 + (hog ? 60 : 10), hog ? 1000 : 830, 330); A.p = txt(s, q.text, y0 + (hog ? 60 : 10) + A.r.offsetHeight + 30, 170); A.ringar = 1;
+    }
+  }
+  if (q.typ === 'steg') {
+    if (!pr.length && q.nr) A.z = el(s, 'div', 'st', q.nr, { right: '34px', fontSize: hog ? '900px' : '600px' });
+    A.r = rubrik(s, q, y0 + (hog ? 50 : 24), hog ? 620 : 480, hog ? 230 : 200); A.p = txt(s, q.text, y0 + (hog ? 50 : 24) + A.r.offsetHeight + 30);
+    if (A.z) { const h = A.z.offsetHeight; A.z.style.top = Math.max(under() - h * .02, hog ? 0 : H - h * .93) + 'px' }
+    if (pr.length) A.v = hylla(s, Math.max(under() + 56, H * .5), pr, hog ? B + 40 : H - 56); else if (!q.nr) A.ringar = 1;
+  }
+  if (q.typ === 'produkt') {
+    A.r = rubrik(s, q, y0, hog ? 460 : 330, 210); A.p = txt(s, q.text, y0 + A.r.offsetHeight + 24);
+    A.v = hylla(s, Math.max(under() + 50, H * .38), pr, hog ? B + 60 : H - 60, q.namn);
+  }
+  if (q.typ === 'myt') {
+    const t = y0 + (hog ? 170 : 90); A.ringar = 1; A.r = rubrik(s, q, t, hog ? 760 : 640, 320); A.p = txt(s, q.text, t + A.r.offsetHeight + 40, 110);
+    if (q.stryk) A.k = [...A.r.querySelectorAll('i')].map(i => el(i, 'div', 'str'));
+  }
+  if (q.typ === 'slut') {
+    const t = y0 + (F === 'reel' ? 130 : hog ? 260 : 150); A.ringar = 1;
+    A.r = rubrik(s, q, t, hog ? 640 : 480, 260); A.p = txt(s, q.text, t + A.r.offsetHeight + 30, 110);
+    A.kn = el(s, 'div', 'kn', q.knapp || 'baressoshop.se', { top: (hog ? B - 160 : H - 72 - 144) + 'px' });
+  }
+  if (A.ringar) { const r = hog ? 620 : 500; A.o = ring(s, 1080 - r * .62, under() + 70 + r, r, hog ? 40 : 34); s.insertBefore(A.o.parentNode, s.firstChild) }
+  return A;
+}
+function satt(A, t) {
+  A.r.querySelectorAll('i').forEach((e, j) => e.style.transform = `translateY(${(1 - ut((t - .08 - j * .1) / .6)) * 115}%)`);
+  if (A.p) { const a = ut((t - .38) / .55); A.p.style.opacity = a; A.p.style.transform = `translateY(${(1 - a) * 46}px)` }
+  if (A.o) A.o.setAttribute('stroke-dashoffset', 1.002 * (1 - io((t - .05) / 1.3)));
+  if (A.k) A.k.forEach((k, j) => k.style.transform = `scaleX(${io((t - .95 - j * .22) / .4)})`);
+  if (A.z) { const a = ut((t - .1) / .8); A.z.style.transform = `translateX(${(1 - a) * 420 - t * 7}px)` }
+  if (A.v) { const a = ut((t - .15) / .8); A.v.style.transform = `translateY(${(1 - a) * 100}%)`; A.v.querySelectorAll('img').forEach((m, j) => { const b = ut((t - .3 - j * .14) / .9); m.style.transform = `translateY(${(1 - b) * 340}px) scale(${1 + Math.min(t, 6) * .006})` }); A.v.querySelectorAll('.et').forEach(e => e.style.opacity = ut((t - .8) / .4)) }
+  if (A.kn) { const a = ut((t - .7) / .5); A.kn.style.clipPath = `inset(0 ${(1 - a) * 100}% 0 0)` }
+}
+window.starta = async (m, prod) => {
+  P = prod; F = m.format; H = F === 'inlagg' ? 1350 : 1920; Y.className = F === 'inlagg' ? '' : 'hog'; Y.innerHTML = '';
+  for (const f of ['600 100px Antonio', '300 100px Antonio', '700 40px Manrope']) await document.fonts.load(f, 'ÅÄÖabc123');
+  langd = m.bilder.map(q => q.langd || 3); S = m.bilder.map((q, i) => bygg(q, i, m.bilder.length));
+  await Promise.all([...document.images].map(i => i.decode())); return langd.reduce((a, b) => a + b, 0);
+};
+window.still = i => { S.forEach((A, j) => { A.s.style.display = j === i ? '' : 'none' }); satt(S[i], 99); S[i].v && S[i].v.querySelectorAll('img').forEach(m => m.style.transform = 'none'); if (S[i].z) S[i].z.style.transform = 'none' };
+window.ruta = t => {
+  let s0 = 0, n = 0; while (n < S.length - 1 && t >= s0 + langd[n]) s0 += langd[n++];
+  const l = t - s0, V = .5;
+  S.forEach((A, j) => { const syns = j === n || (j === n - 1 && l < V); A.s.style.display = syns ? '' : 'none'; if (syns) satt(A, j === n ? l : 99); A.s.style.clipPath = ''; A.s.style.zIndex = j });
+  if (n && l < V) { const r = io(l / V) * 100; S[n].s.style.clipPath = n % 2 ? `inset(${100 - r}% 0 0 0)` : `inset(0 0 0 ${100 - r}%)` }
+};
+// Automatisk kontroll: inget får hamna utanför ytan eller krocka
+window.kolla = i => {
+  const fel = [], A = S[i], B = botten(), R = e => { const r = e.getBoundingClientRect(); return { x: r.left, y: r.top, h: r.right, b: r.bottom } };
+  const ytor = [['rubrik', A.r], ['text', A.p], ['knapp', A.kn], ['hylla', A.v]].filter(x => x[1]).map(x => [x[0], R(x[1])]);
+  for (const [n, r] of ytor) { if (n !== 'hylla' && (r.b > B + 2 || r.x < 0 || r.h > 1080)) fel.push(n + ' utanför säker yta') }
+  for (let a = 0; a < ytor.length; a++) for (let b = a + 1; b < ytor.length; b++) if (Math.min(ytor[a][1].b, ytor[b][1].b) - Math.max(ytor[a][1].y, ytor[b][1].y) > 6) fel.push(ytor[a][0] + ' krockar med ' + ytor[b][0]);
+  if (A.z) { const z = A.z.offsetTop + A.z.offsetHeight * .06; for (const [n, r] of ytor) if (r.b > z) fel.push('siffran krockar med ' + n) }
+  A.r.querySelectorAll('i').forEach(e => { if (e.offsetWidth > 940) fel.push('rubriken för bred') });
+  if (parseFloat(A.r.style.fontSize) < 96) fel.push('rubriken för liten');
+  if (A.v) A.v.querySelectorAll('img').forEach(m => { if (m.offsetHeight < 300) fel.push('produkten för liten') });
+  return fel;
+};
+</script>

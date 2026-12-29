@@ -1,0 +1,45 @@
+{
+ "format": "inlagg",
+ "bilder": [
+  {
+   "typ": "omslag",
+   "rubrik": "Så tvättar|du håret|*på riktigt*",
+   "text": "Fyra små ändringar till nästa dusch.",
+   "ton": "rosa"
+  },
+  {
+   "typ": "steg",
+   "nr": "1",
+   "rubrik": "Schampo i|*hårbotten*",
+   "text": "Massera in det i hårbotten. Längderna behöver du inte gnugga.",
+   "ton": "vit"
+  },
+  {
+   "typ": "steg",
+   "nr": "2",
+   "rubrik": "Låt löddret|*rinna ner*",
+   "text": "När du sköljer följer löddret med genom längderna. Det räcker.",
+   "ton": "rosa"
+  },
+  {
+   "typ": "steg",
+   "nr": "3",
+   "rubrik": "Balsam|*varje gång*",
+   "text": "Fint eller rakt hår: i topparna. Torrt eller lockigt: i hela längden.",
+   "ton": "vit"
+  },
+  {
+   "typ": "steg",
+   "nr": "4",
+   "rubrik": "Linda,|*gnugga inte*",
+   "text": "Låt handduken eller en t-shirt suga upp vattnet.",
+   "ton": "rosa"
+  },
+  {
+   "typ": "slut",
+   "rubrik": "Spara till|*nästa tvätt*",
+   "text": "Skicka till någon som gnuggar håret torrt.",
+   "ton": "svart"
+  }
+ ]
+}

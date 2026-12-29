@@ -1,0 +1,27 @@
+{
+ "format": "story",
+ "bilder": [
+  {
+   "typ": "omslag",
+   "rubrik": "När är det dags|*för silver?*",
+   "text": "",
+   "ton": "vit",
+   "produkter": [
+    "382938"
+   ]
+  },
+  {
+   "typ": "steg",
+   "nr": "",
+   "rubrik": "När du|*ser gult*",
+   "text": "Inte vid varje tvätt.",
+   "ton": "svart"
+  },
+  {
+   "typ": "slut",
+   "rubrik": "Silver|*i duschen*",
+   "text": "Länken finns i profilen.",
+   "ton": "rosa"
+  }
+ ]
+}

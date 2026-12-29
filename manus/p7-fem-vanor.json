@@ -1,0 +1,52 @@
+{
+ "format": "inlagg",
+ "bilder": [
+  {
+   "typ": "omslag",
+   "rubrik": "5 vanor|som sliter|*på håret*",
+   "text": "Hur många gör du?",
+   "ton": "svart"
+  },
+  {
+   "typ": "steg",
+   "nr": "1",
+   "rubrik": "Schampo i|*längderna*",
+   "text": "Det räcker att massera hårbotten.",
+   "ton": "vit"
+  },
+  {
+   "typ": "steg",
+   "nr": "2",
+   "rubrik": "Hoppa över|*balsamet*",
+   "text": "Använd det efter varje schampo.",
+   "ton": "rosa"
+  },
+  {
+   "typ": "steg",
+   "nr": "3",
+   "rubrik": "Gnugga|*med handduk*",
+   "text": "Linda in håret i stället.",
+   "ton": "vit"
+  },
+  {
+   "typ": "steg",
+   "nr": "4",
+   "rubrik": "Plattång|*varje dag*",
+   "text": "Håll dig till högst varannan dag.",
+   "ton": "rosa"
+  },
+  {
+   "typ": "steg",
+   "nr": "5",
+   "rubrik": "Hård tofs|*hela dagen*",
+   "text": "Sätt upp håret lösare och använd en snodd gjord för hår.",
+   "ton": "vit"
+  },
+  {
+   "typ": "slut",
+   "rubrik": "Hur många|*fick du?*",
+   "text": "Skriv siffran i kommentarerna.",
+   "ton": "svart"
+  }
+ ]
+}

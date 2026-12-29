@@ -1,0 +1,16 @@
+const K=require('./koder.js'),A=require('assert');const kor=(c,s)=>new Function(...Object.keys(s),c)(...Object.values(s));
+const kont=r=>kor(K.KONTROLL,{$json:{id:1,caption:'Hej',hashtags:'#x',kontrollera:'',...r}})[0].json;
+const b=n=>Array.from({length:n},(_,i)=>`https://x.se/${i}.jpg`).join(',');
+A.equal(kont({typ:'CAROUSEL',media_url:b(3)}).fel,'');A(kont({typ:'CAROUSEL',media_url:b(1)}).fel);A(kont({typ:'IMAGE',media_url:b(2)}).fel);A(kont({typ:'REELS',media_url:b(1)}).fel);
+let s=kont({typ:'STORIES',media_url:b(3)});A.equal(s.fel,'');A.equal(s.sista,false);A(s.delar[0].image_url.endsWith('/0.jpg'));
+s=kont({typ:'STORIES',media_url:b(3),media_id:'11,22'});A.equal(s.sista,true);A(s.delar[0].image_url.endsWith('/2.jpg'));A(kont({typ:'STORIES',media_url:b(3),media_id:'1,2,3'}).fel);
+A(kont({typ:'CAROUSEL',media_url:b(3),media_id:'9'}).fel,'dubbel');
+for(const t of ['Nu 199 kr','-20 %','Rea i dag','Stor rabatt','99:-'])A(/Pris eller rabatt/.test(kont({typ:'CAROUSEL',media_url:b(2),caption:t}).fel),t);
+for(const t of ['Krama håret torrt','Kreativ frisyr','Areal','20 minuter'])A.equal(kont({typ:'CAROUSEL',media_url:b(2),caption:t}).fel,'',t);
+A(/Bildtillstånd/.test(kont({typ:'CAROUSEL',media_url:b(2),kontrollera:'BILDRÄTT SAKNAS: ghd'}).fel));A(kont({typ:'CAROUSEL',media_url:''}).fel);
+const ld=a=>`<script type="application/ld+json">{"@type":"Product","offers":{"availability":"https://schema.org/${a}"}}</script>`;
+const reg=(u,svar)=>{const p=kor(K.PRODUKTER,{$json:{produkt_url:u}});const nod={'Kontrollera innehåll':[{json:{id:1,delar:[1]}}],'Produkter att kontrollera':p};return kor(K.REGLER,{$:n=>({first:()=>nod[n][0],all:()=>nod[n]}),$input:{all:()=>svar.map(json=>({json}))}})[0].json};
+const bas='https://www.baressoshop.se/har/';A.equal(reg(bas+'a',[{statusCode:200,data:ld('InStock')}]).fel,'');A(/Slut/.test(reg(bas+'a',[{statusCode:200,data:ld('OutOfStock')}]).fel));
+A(/Slut/.test(reg(bas+'a,'+bas+'b',[{statusCode:200,data:ld('InStock')},{statusCode:200,data:ld('OutOfStock')}]).fel));A(/att läsa/.test(reg(bas+'a',[{statusCode:403}]).fel));A(/Medlem/.test(reg('https://www.baressoshop.se/medlemserbjudanden/x',[{}]).fel));A(/svenska/.test(reg('https://www.baresso.no/x',[{}]).fel));
+A.equal(reg('',[{statusCode:200}]).fel,'');A(/att läsa/.test(reg(bas+'a',[]).fel));A.deepEqual(reg('',[{}]).delar,[1]);
+const {execSync}=require('child_process');console.log('alla spärrar ok');

@@ -1,0 +1,36 @@
+name: Gör inlägg
+run-name: ${{ inputs.id }}
+on:
+  workflow_dispatch:
+    inputs:
+      id: {description: "Filnamn, bara a-z, 0-9 och bindestreck", required: true}
+      manus: {description: "Manus som JSON", required: true}
+permissions: {contents: write}
+concurrency: {group: gor, cancel-in-progress: false}
+jobs:
+  gor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: Installera
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+          pip install -q playwright soundfile numpy pillow
+          playwright install --with-deps chromium
+      - name: Kontrollera och rendera
+        env: {ID: "${{ inputs.id }}", MANUS: "${{ inputs.manus }}", BILDER: natet}
+        run: |
+          [[ "$ID" =~ ^[a-z0-9-]{3,60}$ ]] || { echo "Ogiltigt id"; exit 1; }
+          printf '%s' "$MANUS" > manus.json
+          python gor.py manus.json "ut/$ID"
+      - name: Lägg ut på GitHub Pages
+        env: {ID: "${{ inputs.id }}"}
+        run: |
+          git fetch origin gh-pages:gh-pages 2>/dev/null && git worktree add sida gh-pages || mkdir -p sida
+          mkdir -p publicera/media && cp sida/media/* publicera/media/ 2>/dev/null || true
+          cp ut/"$ID"* publicera/media/ && touch publicera/.nojekyll
+          cd publicera && git init -q -b gh-pages && git add -A && git -c user.name=studio -c user.email=studio@users.noreply.github.com commit -qm "$ID"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" gh-pages

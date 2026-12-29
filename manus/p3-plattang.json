@@ -1,0 +1,62 @@
+{
+ "format": "inlagg",
+ "bilder": [
+  {
+   "typ": "omslag",
+   "rubrik": "Plattång?|*Gör så här*",
+   "text": "",
+   "ton": "cerise",
+   "produkter": [
+    "405518",
+    "401330"
+   ]
+  },
+  {
+   "typ": "steg",
+   "nr": "1",
+   "rubrik": "Torrt hår|*först*",
+   "text": "Använd aldrig plattång i blött hår.",
+   "ton": "vit"
+  },
+  {
+   "typ": "steg",
+   "nr": "2",
+   "rubrik": "Låg eller|*medelvärme*",
+   "text": "För hög värme kan skada alla hårtyper.",
+   "ton": "rosa"
+  },
+  {
+   "typ": "produkt",
+   "rubrik": "Skydda|*innan*",
+   "text": "Spraya värmeskydd innan du stylar.",
+   "produkter": [
+    "405518",
+    "401330"
+   ],
+   "namn": [
+    [
+     "ghd",
+     "Bodyguard, 50 ml"
+    ],
+    [
+     "Balmain Paris",
+     "Thermal Protection Spray, 200 ml"
+    ]
+   ],
+   "ton": "vit"
+  },
+  {
+   "typ": "steg",
+   "nr": "3",
+   "rubrik": "Högst|*varannan dag*",
+   "text": "Ge håret en paus mellan gångerna.",
+   "ton": "rosa"
+  },
+  {
+   "typ": "slut",
+   "rubrik": "Spara|*till plattången*",
+   "text": "Produkterna finns via länken i profilen.",
+   "ton": "svart"
+  }
+ ]
+}

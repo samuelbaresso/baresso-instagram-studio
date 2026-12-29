@@ -1,0 +1,43 @@
+{
+ "format": "reel",
+ "bilder": [
+  {
+   "typ": "myt",
+   "rubrik": "100 borsttag|om dagen?",
+   "text": "",
+   "ton": "rosa",
+   "langd": 2.4
+  },
+  {
+   "typ": "myt",
+   "rubrik": "Det är|en myt",
+   "text": "",
+   "ton": "svart",
+   "stryk": false,
+   "langd": 2.0
+  },
+  {
+   "typ": "steg",
+   "nr": "",
+   "rubrik": "Borsta bara|*för att styla*",
+   "text": "Mycket borstande kan ge kluvna toppar.",
+   "ton": "vit",
+   "langd": 3.0
+  },
+  {
+   "typ": "steg",
+   "nr": "",
+   "rubrik": "Börja i|*topparna*",
+   "text": "Arbeta dig uppåt, lite i taget.",
+   "ton": "rosa",
+   "langd": 2.8
+  },
+  {
+   "typ": "slut",
+   "rubrik": "Vem trodde|*på den här?*",
+   "text": "Tagga personen.",
+   "ton": "svart",
+   "langd": 2.6
+  }
+ ]
+}

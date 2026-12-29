@@ -1,0 +1,36 @@
+{
+ "format": "story",
+ "bilder": [
+  {
+   "typ": "omslag",
+   "rubrik": "Får plats|*i väskan*",
+   "text": "",
+   "ton": "svart",
+   "produkter": [
+    "405518"
+   ]
+  },
+  {
+   "typ": "steg",
+   "nr": "",
+   "rubrik": "Värmeskydd|*på resan*",
+   "text": "Spraya innan du tar fram plattången.",
+   "ton": "rosa"
+  },
+  {
+   "typ": "produkt",
+   "rubrik": "Liten|*men med*",
+   "text": "",
+   "produkter": [
+    "405518"
+   ],
+   "namn": [
+    [
+     "ghd",
+     "Bodyguard, 50 ml"
+    ]
+   ],
+   "ton": "vit"
+  }
+ ]
+}

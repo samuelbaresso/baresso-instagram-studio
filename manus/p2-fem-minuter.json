@@ -1,0 +1,62 @@
+{
+ "format": "reel",
+ "bilder": [
+  {
+   "typ": "omslag",
+   "rubrik": "Fem minuter|*för torrt hår*",
+   "text": "",
+   "ton": "rosa",
+   "produkter": [
+    "410232"
+   ],
+   "langd": 2.6
+  },
+  {
+   "typ": "steg",
+   "nr": "1",
+   "rubrik": "Tvätta och|*handdukstorka*",
+   "text": "Håret ska vara fuktigt, inte droppa.",
+   "ton": "vit",
+   "langd": 2.6
+  },
+  {
+   "typ": "steg",
+   "nr": "2",
+   "rubrik": "Längder|*och toppar*",
+   "text": "Massera in inpackningen där håret är som torrast.",
+   "ton": "rosa",
+   "langd": 2.8
+  },
+  {
+   "typ": "steg",
+   "nr": "3",
+   "rubrik": "Vänta 3–5|*minuter*",
+   "text": "Skölj sedan ur ordentligt.",
+   "ton": "svart",
+   "langd": 2.6
+  },
+  {
+   "typ": "produkt",
+   "rubrik": "För fint till|medeltjockt hår",
+   "text": "",
+   "produkter": [
+    "410232"
+   ],
+   "namn": [
+    [
+     "Kérastase",
+     "Nutritive Masquintense, 200 ml"
+    ]
+   ],
+   "ton": "rosa",
+   "langd": 2.6
+  },
+  {
+   "typ": "slut",
+   "rubrik": "Klar i|*duschen*",
+   "text": "Länken finns i profilen.",
+   "ton": "svart",
+   "langd": 2.4
+  }
+ ]
+}

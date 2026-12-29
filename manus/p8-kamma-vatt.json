@@ -1,0 +1,43 @@
+{
+ "format": "reel",
+ "bilder": [
+  {
+   "typ": "omslag",
+   "rubrik": "Kamma|*vått hår?*",
+   "text": "",
+   "ton": "rosa",
+   "langd": 2.4
+  },
+  {
+   "typ": "steg",
+   "nr": "",
+   "rubrik": "Det beror|*på håret*",
+   "text": "",
+   "ton": "svart",
+   "langd": 2.0
+  },
+  {
+   "typ": "steg",
+   "nr": "",
+   "rubrik": "Rakt hår",
+   "text": "Låt det torka lite först. Använd en gles kam.",
+   "ton": "vit",
+   "langd": 3.0
+  },
+  {
+   "typ": "steg",
+   "nr": "",
+   "rubrik": "Lockigt hår",
+   "text": "Kamma när det är fuktigt. Också med gles kam.",
+   "ton": "rosa",
+   "langd": 3.0
+  },
+  {
+   "typ": "slut",
+   "rubrik": "Alltid från|*topparna*",
+   "text": "Spara till nästa tvätt.",
+   "ton": "svart",
+   "langd": 2.6
+  }
+ ]
+}
