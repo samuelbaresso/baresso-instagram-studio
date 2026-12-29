@@ -1,0 +1,54 @@
+{
+ "format": "reel",
+ "produktinlagg": true,
+ "scener": [
+  {
+   "klipp": [
+    27573266,
+    0
+   ],
+   "rubrik": "Tre misstag|med *plattången*",
+   "tal": "Plattar du håret? Då är det här tre misstag att sluta med."
+  },
+  {
+   "klipp": [
+    6664280,
+    0
+   ],
+   "tal": "Ett: du plattar när håret är fuktigt. Vänta tills det är helt torrt."
+  },
+  {
+   "klipp": [
+    27523010,
+    0
+   ],
+   "tal": "Två: du kör på högsta värmen. Börja på låg eller medel."
+  },
+  {
+   "klipp": [
+    4218338,
+    0
+   ],
+   "tal": "Tre: du hoppar över värmeskyddet. Spraya innan, varje gång."
+  },
+  {
+   "klipp": [
+    6144277,
+    0
+   ],
+   "produkter": [
+    [
+     "405518",
+     "ghd",
+     "Bodyguard, 50 ml"
+    ],
+    [
+     "401330",
+     "Balmain Paris",
+     "Thermal Protection Spray, 200 ml"
+    ]
+   ],
+   "tal": "Värmeskydd från ghd och Balmain hittar du på baressoshop.se."
+  }
+ ]
+}

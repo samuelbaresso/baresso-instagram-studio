@@ -1,0 +1,53 @@
+{
+ "format": "inlagg",
+ "produktinlagg": true,
+ "bilder": [
+  {
+   "typ": "foto",
+   "rubrik": "Du hinner|med en *inpackning*",
+   "text": "Den här tar 3–5 minuter.",
+   "klipp": [
+    [
+     35576407,
+     2
+    ]
+   ]
+  },
+  {
+   "typ": "delad",
+   "ton": "sand",
+   "rubrik": "Krama ur vattnet",
+   "text": "Håret ska vara fuktigt, inte droppa.",
+   "klipp": [
+    [
+     6664280,
+     1
+    ]
+   ]
+  },
+  {
+   "typ": "ram",
+   "ton": "svart",
+   "rubrik": "Längder och toppar",
+   "text": "Massera in den där håret är torrast.",
+   "klipp": [
+    [
+     6663332,
+     1
+    ]
+   ]
+  },
+  {
+   "typ": "vitt",
+   "rubrik": "3–5 minuter, sedan *skölj*",
+   "text": "För torrt hår som är fint till medeltjockt.",
+   "produkter": [
+    [
+     "410232",
+     "Kérastase",
+     "Nutritive Masquintense, 200 ml"
+    ]
+   ]
+  }
+ ]
+}

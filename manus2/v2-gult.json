@@ -1,0 +1,49 @@
+{
+ "format": "reel",
+ "produktinlagg": true,
+ "scener": [
+  {
+   "klipp": [
+    36512423,
+    0
+   ],
+   "rubrik": "Blont som|drar åt *gult?*",
+   "tal": "Har ditt blonda hår börjat dra åt gult?"
+  },
+  {
+   "klipp": [
+    7440190,
+    0
+   ],
+   "tal": "Lila tar ut gult. Därför är silverschampo lila."
+  },
+  {
+   "klipp": [
+    8331895,
+    0
+   ],
+   "tal": "Men använd det inte vid varje tvätt. Ta fram det när du ser gult."
+  },
+  {
+   "klipp": [
+    36707549,
+    0
+   ],
+   "tal": "Vill du hålla en kall ton? Då kan en gång i veckan räcka."
+  },
+  {
+   "klipp": [
+    7450681,
+    0
+   ],
+   "produkter": [
+    [
+     "382938",
+     "Wella SP",
+     "Silver Blond Shampoo, 250 ml"
+    ]
+   ],
+   "tal": "Silver Blond från Wella SP finns på baressoshop.se."
+  }
+ ]
+}

@@ -1,0 +1,33 @@
+name: Gör inlägg (version 2)
+run-name: ${{ inputs.id }}
+on:
+  workflow_dispatch:
+    inputs:
+      id: {description: "Ett id ur innehall2.py, eller alla", required: true, default: alla}
+permissions: {contents: write}
+concurrency: {group: gor, cancel-in-progress: false}
+jobs:
+  gor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: Installera
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+          pip install -q playwright soundfile numpy pillow
+          playwright install --with-deps chromium
+      - name: Kontrollera och rendera
+        env: {ID: "${{ inputs.id }}", BILDER: natet, ELEVENLABS_API_KEY: "${{ secrets.ELEVENLABS_API_KEY }}"}
+        run: |
+          [[ "$ID" =~ ^[a-z0-9-]{3,60}$ ]] || { echo "Ogiltigt id"; exit 1; }
+          if [ "$ID" = alla ]; then python innehall2.py; else python innehall2.py "$ID"; fi
+      - name: Lägg ut på GitHub Pages
+        run: |
+          git fetch origin gh-pages:gh-pages 2>/dev/null && git worktree add sida gh-pages || mkdir -p sida
+          mkdir -p publicera/media && cp sida/media/* publicera/media/ 2>/dev/null || true
+          cp ut2/* publicera/media/ && touch publicera/.nojekyll
+          cd publicera && git init -q -b gh-pages && git add -A && git -c user.name=studio -c user.email=studio@users.noreply.github.com commit -qm "media"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" gh-pages

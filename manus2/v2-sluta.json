@@ -1,0 +1,66 @@
+{
+ "format": "inlagg",
+ "produktinlagg": false,
+ "bilder": [
+  {
+   "typ": "foto",
+   "stil": "mjuk",
+   "rubrik": "Tre vanor som sliter på håret",
+   "text": "Svep och se om du känner igen dig.",
+   "klipp": [
+    [
+     8331944,
+     1
+    ]
+   ]
+  },
+  {
+   "typ": "delad",
+   "ton": "svart",
+   "rubrik": "Plattång *varje dag*",
+   "text": "Håll dig till högst varannan dag.",
+   "klipp": [
+    [
+     27523010,
+     1
+    ]
+   ]
+  },
+  {
+   "typ": "ram",
+   "ton": "vit",
+   "rubrik": "100 borsttag",
+   "text": "En myt. Borsta bara så mycket som du behöver för att styla.",
+   "klipp": [
+    [
+     7440083,
+     1
+    ]
+   ]
+  },
+  {
+   "typ": "delad",
+   "ton": "rosa",
+   "rubrik": "Stram tofs",
+   "text": "Sätt upp det lösare och välj en snodd som är gjord för hår.",
+   "klipp": [
+    [
+     8331895,
+     1
+    ]
+   ]
+  },
+  {
+   "typ": "foto",
+   "stil": "mjuk",
+   "rubrik": "Vilken slutar du med?",
+   "text": "Skriv 1, 2 eller 3.",
+   "klipp": [
+    [
+     6706805,
+     1
+    ]
+   ]
+  }
+ ]
+}

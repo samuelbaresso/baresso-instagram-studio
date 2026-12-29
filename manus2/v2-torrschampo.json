@@ -1,0 +1,54 @@
+{
+ "format": "reel",
+ "produktinlagg": true,
+ "scener": [
+  {
+   "klipp": [
+    9474122,
+    0
+   ],
+   "rubrik": "Du borstar|*för tidigt*",
+   "tal": "Sprayar du torrschampo och borstar direkt? Då hinner det inte göra jobbet."
+  },
+  {
+   "klipp": [
+    7390209,
+    0
+   ],
+   "tal": "Ta lite, och bara där håret känns fett."
+  },
+  {
+   "klipp": [
+    8102244,
+    0
+   ],
+   "tal": "Vänta sedan så länge som det står på flaskan."
+  },
+  {
+   "klipp": [
+    12322786,
+    0
+   ],
+   "tal": "Först då borstar du ut det."
+  },
+  {
+   "klipp": [
+    7626945,
+    0
+   ],
+   "produkter": [
+    [
+     "416765",
+     "Amika",
+     "Perk Up, 189 ml"
+    ],
+    [
+     "395424",
+     "Living Proof",
+     "Perfect hair Day, 198 ml"
+    ]
+   ],
+   "tal": "Våra två tips: Perk Up från Amika och Perfect hair Day från Living Proof."
+  }
+ ]
+}

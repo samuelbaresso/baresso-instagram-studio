@@ -1,0 +1,64 @@
+<!doctype html><meta charset=utf-8><style>/*TYPSNITT*/
+*{box-sizing:border-box;margin:0}body{background:transparent}
+#y{position:relative;width:1080px;height:1350px;overflow:hidden;font-family:Manrope;background:var(--b);color:var(--t)}
+#y.hog{height:1920px}
+.vit{--b:#fff;--t:#0b0b0b;--a:#c21f5f}.svart{--b:#0b0b0b;--t:#fff;--a:#f1a3c4}.sand{--b:#ece3d8;--t:#0b0b0b;--a:#a5174d}
+.rosa{--b:#f1d4e5;--t:#0b0b0b;--a:#c21f5f}.cerise{--b:#ee558d;--t:#0b0b0b;--a:#fff}.genom{--b:transparent;--t:#fff;--a:#ffb3d1}
+.lg{position:absolute;width:176px;height:52px;background:currentColor;-webkit-mask:url(/*LOGGA*/) left/contain no-repeat}
+.f{position:absolute;overflow:hidden;background:#999}.f img{width:100%;height:100%;object-fit:cover;display:block}
+.sk{position:absolute;inset:0}
+.h{position:absolute;text-wrap:balance}
+.versal{font:600 150px/1.1 Antonio;text-transform:uppercase;letter-spacing:-.012em}
+.mjuk{font:700 104px/1.08 Manrope;letter-spacing:-.045em}
+.h em{font-style:normal;color:var(--a)}
+.p{position:absolute;font:700 42px/1.36 Manrope;letter-spacing:-.01em;text-wrap:pretty}
+.pk{position:absolute;background:#fff;color:#0b0b0b;overflow:hidden}
+.pk img{position:absolute;object-fit:contain}
+.pn{position:absolute;text-align:center;font:700 31px/1.3 Manrope}.pn b{display:block;font:600 46px/1.25 Antonio;text-transform:uppercase}
+.et{position:absolute;font:700 38px/1.2 Manrope;background:#fff;color:#0b0b0b;padding:14px 22px 16px}
+.cap{position:absolute;left:90px;right:150px;text-align:center;font:700 70px/1.42 Manrope;letter-spacing:-.025em;color:#fff;text-wrap:balance}
+.cap span{background:#0b0b0b;padding:.03em .28em .07em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+</style><div id=y></div><script>
+const Y=document.getElementById('y');let H=1350,P={},B={},hog=false;
+const e=(k,c,h,f)=>{const x=document.createElement(k);x.className=c;if(h!=null)x.innerHTML=h;Object.assign(x.style,f||{});Y.append(x);return x};
+const px=o=>Object.fromEntries(Object.entries(o).map(([k,v])=>[k,typeof v==='number'?v+'px':v]));
+const text=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\*([^*]+)\*/g,'<em>$1</em>').replace(/\|/g,'<br>');
+// Säkra ytor: Instagram lägger egna knappar överst och nederst på Stories och Reels
+const T=()=>hog?260:64,N=()=>hog?H-340:H-64;
+function foto(q,o,i=0){const f=e('div','f','',px(o));const m=new Image();m.src=B[q.klipp[i].join('@')];if(q.fokus)m.style.objectPosition=q.fokus;f.append(m);return f}
+function rub(q,o,max,maxH){const h=e('div','h '+(q.stil||'versal'),text(q.rubrik),px({left:64,right:64,...o}));let z=max;do{h.style.fontSize=z+'px';z-=2}while(z>54&&(h.offsetHeight>maxH||h.scrollWidth>h.clientWidth+1));return h}
+function txt(q,o){return q.text?e('p','p',text(q.text),px({left:64,right:110,...o})):null}
+const logga=(o,farg)=>e('div','lg','',px({...o,...(farg?{color:farg}:{})}));
+// Produkten är ett låst lager: hela bilden på vitt, aldrig frilagd, färgad eller beskuren
+function produkter(q,o,namn=true){const k=e('div','pk','',px(o)),n=q.produkter.length,b=o.width/n,hn=namn?142:0;q.produkter.forEach((x,i)=>{const m=new Image();m.src=P[x[0]];Object.assign(m.style,px({left:b*i+30,top:40,width:b-60,height:o.height-64-hn}));k.append(m);if(namn){const t=document.createElement('div');t.className='pn';t.innerHTML=`<b>${x[1]}</b>${x[2]}`;Object.assign(t.style,px({left:b*i+16,width:b-32,bottom:22}));k.append(t)}});return k}
+const typer={
+ // Bild över hela ytan, texten nederst på en mörk toning
+ foto(q){foto(q,{left:0,top:0,width:1080,height:H});e('div','sk','',{background:'linear-gradient(180deg,rgba(0,0,0,.34),rgba(0,0,0,0) 26%,rgba(0,0,0,0) 40%,rgba(0,0,0,.80) 88%)'});Y.style.color='#fff';Y.style.setProperty('--a','#ffb3d1');logga({left:64,top:T()});
+  const p=txt(q,{});const h=rub(q,{},hog?190:170,hog?760:620);let y=N();if(p){y-=p.offsetHeight;p.style.top=y+'px';y-=26}h.style.top=y-h.offsetHeight+'px'},
+ // Bild upptill, färgat fält nedtill
+ delad(q){const h=rub(q,{},hog?170:150,hog?420:330),p=txt(q,{}),y=N()-(p?p.offsetHeight+20:0)-h.offsetHeight;h.style.top=y+'px';if(p)p.style.top=y+h.offsetHeight+20+'px';foto(q,{left:0,top:0,width:1080,height:y-40});logga({left:64,top:T()},'#fff')},
+ // Text upptill, bild i ram nedtill
+ ram(q){logga({left:64,top:T()});const h=rub(q,{top:T()+96},hog?180:140,hog?560:400);const p=txt(q,{top:T()+96+h.offsetHeight+22});const y=(p?p.offsetTop+p.offsetHeight:h.offsetTop+h.offsetHeight)+44;foto(q,{left:64,top:y,width:952,height:N()-y})},
+ // Bild i halva bredden, text i den andra
+ sida(q){foto(q,{left:540,top:0,width:540,height:H});logga({left:64,top:T()});const h=rub(q,{right:580,top:H*.3},104,H*.42);txt(q,{right:580,top:H*.3+h.offsetHeight+26})},
+ // Produktkort över en bild
+ kort(q){foto(q,{left:0,top:0,width:1080,height:H});e('div','sk','',{background:'rgba(0,0,0,.18)'});const kh=hog?900:800,y=hog?620:H-64-kh;Y.style.color='#fff';Y.style.setProperty('--a','#fff');e('div','sk','',{background:'linear-gradient(180deg,rgba(0,0,0,.62),rgba(0,0,0,0) 46%)'});logga({left:64,top:T()});rub(q,{top:T()+84},hog?130:112,y-T()-84-30);produkter(q,{left:64,top:y,width:952,height:kh})},
+ // Bara produkt på vitt med stort luftigt utrymme
+ vitt(q){Y.className=Y.className.replace(/vit|svart|sand|rosa|cerise/,'vit');logga({left:64,top:T()});const h=rub(q,{top:T()+92},hog?160:124,hog?460:320);const p=txt(q,{top:T()+92+h.offsetHeight+18});const y=(p?p.offsetTop+p.offsetHeight:h.offsetTop+h.offsetHeight)+24;produkter(q,{left:64,top:y,width:952,height:N()-y})},
+ // Fyra bilder med etikett
+ rutnat(q){const t=T()+76;logga({left:64,top:T()});const h=rub(q,{top:t},118,250);const y=t+h.offsetHeight+34,b=470,hh=(N()-y-12)/2;q.klipp.forEach((_,i)=>{const o={left:64+(i%2)*(b+12),top:y+(i>1?hh+12:0),width:b,height:hh};foto(q,o,i);e('div','et',q.etiketter[i],px({left:o.left,top:o.top+o.height-70}))})},
+};
+window.rita=async(q,format,prod,bilder)=>{P=prod;B=bilder;hog=format!=='inlagg';H=hog?1920:1350;Y.innerHTML='';Y.style.cssText='';Y.className=(hog?'hog ':'')+(q.ton||'vit');
+ for(const f of['600 100px Antonio','700 40px Manrope'])await document.fonts.load(f,'ÅÄÖabc');typer[q.typ](q);await Promise.all([...document.images].map(i=>i.decode()));return kolla()};
+// Genomskinliga lager till filmerna
+window.lager=async q=>{hog=true;H=1920;Y.innerHTML='';Y.style.cssText='';Y.className='hog genom';for(const f of['600 100px Antonio','700 40px Manrope'])await document.fonts.load(f,'ÅÄÖabc');
+ if(q.logga)logga({left:64,top:260});
+ if(q.rubrik){e('div','sk','',{background:'linear-gradient(180deg,rgba(0,0,0,.72),rgba(0,0,0,.55) 38%,rgba(0,0,0,0) 62%)',zIndex:-1});rub(q,{top:350,right:110},190,620)}
+ if(q.cap)e('div','cap','<span>'+text(q.cap)+'</span>',{bottom:'520px'});
+ if(q.produkter){P=q.bilder;produkter(q,{left:64,top:380,width:952,height:790})}
+ await Promise.all([...document.images].map(i=>i.decode()));return kolla()};
+function kolla(){const fel=[],R=x=>x.getBoundingClientRect(),yta=[...Y.querySelectorAll('.h,.p,.cap,.pk')];
+ yta.forEach(a=>{const r=R(a);if(r.left<0||r.right>1080||r.top<T()-2||r.bottom>N()+4)fel.push(a.className+' utanför säker yta '+Math.round(r.top)+'-'+Math.round(r.bottom));if(a.scrollWidth>a.clientWidth+2)fel.push(a.className+' för bred')});
+ for(let i=0;i<yta.length;i++)for(let j=i+1;j<yta.length;j++){const a=R(yta[i]),b=R(yta[j]);if(Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)>8&&Math.min(a.right,b.right)-Math.max(a.left,b.left)>8)fel.push(yta[i].className+' krockar med '+yta[j].className)}
+ Y.querySelectorAll('.pk img').forEach(m=>{if(m.offsetHeight<300)fel.push('produkten för liten')});Y.querySelectorAll('.f').forEach(m=>{if(m.offsetHeight<300)fel.push('bilden för liten')});Y.querySelectorAll('.h').forEach(h=>{if(parseFloat(getComputedStyle(h).fontSize)<70)fel.push('rubriken för liten')});return fel}
+</script>

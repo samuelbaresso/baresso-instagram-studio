@@ -1,0 +1,108 @@
+{
+ "format": "inlagg",
+ "produktinlagg": true,
+ "bilder": [
+  {
+   "typ": "rutnat",
+   "ton": "vit",
+   "stil": "mjuk",
+   "rubrik": "Vilket hår har du?",
+   "klipp": [
+    [
+     6663659,
+     1
+    ],
+    [
+     7049300,
+     1
+    ],
+    [
+     4723571,
+     1
+    ],
+    [
+     7440200,
+     1
+    ]
+   ],
+   "etiketter": [
+    "Torrt",
+    "Lockigt",
+    "Blont",
+    "Plattat"
+   ]
+  },
+  {
+   "typ": "kort",
+   "stil": "mjuk",
+   "rubrik": "Torrt och fint?|Ge det en inpackning.",
+   "klipp": [
+    [
+     6663659,
+     1
+    ]
+   ],
+   "produkter": [
+    [
+     "410232",
+     "Kérastase",
+     "Nutritive Masquintense, 200 ml"
+    ]
+   ]
+  },
+  {
+   "typ": "kort",
+   "stil": "mjuk",
+   "rubrik": "Lockigt?|Ge det glans.",
+   "klipp": [
+    [
+     7049300,
+     1
+    ]
+   ],
+   "produkter": [
+    [
+     "404791",
+     "Living Proof",
+     "Curl Moisturizing Shine Oil, 50 ml"
+    ]
+   ]
+  },
+  {
+   "typ": "kort",
+   "stil": "mjuk",
+   "rubrik": "Blont?|Håll tonen kall.",
+   "klipp": [
+    [
+     4723571,
+     1
+    ]
+   ],
+   "produkter": [
+    [
+     "382938",
+     "Wella SP",
+     "Silver Blond Shampoo, 250 ml"
+    ]
+   ]
+  },
+  {
+   "typ": "kort",
+   "stil": "mjuk",
+   "rubrik": "Plattar du ofta?|Skydda håret först.",
+   "klipp": [
+    [
+     7440200,
+     1
+    ]
+   ],
+   "produkter": [
+    [
+     "405518",
+     "ghd",
+     "Bodyguard, 50 ml"
+    ]
+   ]
+  }
+ ]
+}
