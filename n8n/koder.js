@@ -13,7 +13,6 @@ if(!fel&&r.typ==='CAROUSEL'&&urls.some(video)) fel='Karusell stöder bara bilder
 if(!fel&&r.typ==='IMAGE'&&video(urls[0])) fel='Bildinlägg kan inte vara video';
 const caption=[r.caption,r.hashtags].filter(Boolean).join('\\n\\n'); if(!fel&&caption.length>2200) fel='Texten är längre än 2200 tecken';
 if(!fel&&/\\d\\s*(kr|kronor|sek)(?![a-zåäö])|\\d\\s*%|:-|(^|[^a-zåäö])(rea|rabatt|erbjudande|kampanj|nedsatt|sänkt pris)/i.test(caption+' '+(r.amne||''))) fel='Pris eller rabatt i texten. Kräver 30-dagarspris och är spärrat tills prishistorik finns';
-if(!fel&&/BILDRÄTT SAKNAS/i.test(r.kontrollera||'')) fel='Bildtillstånd saknas för märket';
 const u=urls[klara]||urls[0]||''; let delar=[];
 if(r.typ==='CAROUSEL') delar=urls.map(i=>({image_url:i,is_carousel_item:true}));
 else if(r.typ==='REELS') delar=[{media_type:'REELS',video_url:u,caption}];

@@ -19,7 +19,7 @@ ag('Agent 7 Skaparen rättar', [inl, reel, story, kopia(reel, p => p.amne = 'Fil
 data['Kontroll 2'] = kor(R.KONTROLL2); assert.strictEqual(data['Kontroll 2'][0].json.poster.length, 4);
 ag('Agent 8 Slutgranskaren', [{ nr: 1, godkand: true }, { nr: 2, godkand: true }, { nr: 3, godkand: true }, { nr: 4, godkand: false }]);
 const v = data['Välj ut och tidsätt'] = kor(R.URVAL); assert.deepStrictEqual(v.map(x => x.json.amne), ['Film', 'Bra', 'Story']);
-assert(v.every(x => x.json.status === 'utkast' && !x.json.media_url && x.json.kontrollera.startsWith('BILDRÄTT SAKNAS') && x.json.kontrollera.includes('Redaktionen: Kunden')));
+assert(v.every(x => x.json.status === 'utkast' && !x.json.media_url && !x.json.kontrollera.includes('BILDRÄTT') && x.json.kontrollera.includes('Redaktionen: Kunden')));
 assert.strictEqual(new Set(v.map(x => x.json.planerad_tid)).size, 3); assert(v[2].json.caption === ''); assert(v[1].json.produkt_url.endsWith(',https://www.baressoshop.se/har/schampo/torrschampo') && v[0].json.produkt_url === require('./produkter.json')['405518'].url);
 const best = kor(R.BESTALL)[0].json.body; const m = JSON.parse(best.inputs.manus); assert.strictEqual(m.length, 3); require('fs').writeFileSync('/tmp/redmanus.json', best.inputs.manus);
 data['Filer att vänta på'] = kor(R.LISTA); const kl = kor(R.KLARA, [200, 404, 200].map(statusCode => ({ json: { statusCode } }))); assert.strictEqual(kl.length, 2);

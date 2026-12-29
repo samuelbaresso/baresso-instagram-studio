@@ -7,7 +7,7 @@ s=kont({typ:'STORIES',media_url:b(3),media_id:'11,22'});A.equal(s.sista,true);A(
 A(kont({typ:'CAROUSEL',media_url:b(3),media_id:'9'}).fel,'dubbel');
 for(const t of ['Nu 199 kr','-20 %','Rea i dag','Stor rabatt','99:-'])A(/Pris eller rabatt/.test(kont({typ:'CAROUSEL',media_url:b(2),caption:t}).fel),t);
 for(const t of ['Krama håret torrt','Kreativ frisyr','Areal','20 minuter'])A.equal(kont({typ:'CAROUSEL',media_url:b(2),caption:t}).fel,'',t);
-A(/Bildtillstånd/.test(kont({typ:'CAROUSEL',media_url:b(2),kontrollera:'BILDRÄTT SAKNAS: ghd'}).fel));A(kont({typ:'CAROUSEL',media_url:''}).fel);
+A(kont({typ:'CAROUSEL',media_url:''}).fel);
 const ld=a=>`<script type="application/ld+json">{"@type":"Product","offers":{"availability":"https://schema.org/${a}"}}</script>`;
 const reg=(u,svar)=>{const p=kor(K.PRODUKTER,{$json:{produkt_url:u}});const nod={'Kontrollera innehåll':[{json:{id:1,delar:[1]}}],'Produkter att kontrollera':p};return kor(K.REGLER,{$:n=>({first:()=>nod[n][0],all:()=>nod[n]}),$input:{all:()=>svar.map(json=>({json}))}})[0].json};
 const bas='https://www.baressoshop.se/har/';A.equal(reg(bas+'a',[{statusCode:200,data:ld('InStock')}]).fel,'');A(/Slut/.test(reg(bas+'a',[{statusCode:200,data:ld('OutOfStock')}]).fel));

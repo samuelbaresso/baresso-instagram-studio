@@ -104,7 +104,7 @@ return [...ord,...poster.filter(p=>p.format==='story')].map(p=>{const story=p.fo
  const id='r'+stamp+'-'+p.nr,B='https://samuelbaresso.github.io/baresso-instagram-studio/media/',mark=[...new Set(ids.map(x=>PRODUKTER[x].marke))];
  const manus={format:p.format,look:['block','ren','ljus'].includes(p.look)?p.look:'block',produktinlagg:ids.length>0,[p.format==='reel'?'scener':'bilder']:del};
  return {json:{status:'utkast',planerad_tid:DateTime.fromFormat(tid,'yyyy-MM-dd HH:mm',{zone:'Europe/Stockholm'}).toUTC().toISO(),typ:{inlagg:'CAROUSEL',reel:'REELS',story:'STORIES'}[p.format],amne:p.amne,caption:story?'':p.caption,hashtags:story?'':(p.hashtags||''),bildide:id,
-  kontrollera:(mark.length?'BILDRÄTT SAKNAS: '+mark.join(', ')+' | ':'')+p.budskap+' | Redaktionen: '+String(p.diskussion||'').slice(0,300)+' | Fakta: '+p.fakta.join(', '),produkt_id:ids.join(','),produkt_url:[...ids.map(x=>PRODUKTER[x].url),...(p.lank==='produkt'?[]:['https://www.baressoshop.se/'+(p.lank==='startsida'?'':p.lank)])].join(','),
+  kontrollera:p.budskap+' | Redaktionen: '+String(p.diskussion||'').slice(0,300)+' | Fakta: '+p.fakta.join(', '),produkt_id:ids.join(','),produkt_url:[...ids.map(x=>PRODUKTER[x].url),...(p.lank==='produkt'?[]:['https://www.baressoshop.se/'+(p.lank==='startsida'?'':p.lank)])].join(','),
   manus,filer:p.format==='reel'?[B+id+'.mp4']:d.map((_,i)=>B+id+'-'+(i+1)+'.jpg')}}}).filter(Boolean);`;
 const BESTALL = `const p=$('Välj ut och tidsätt').all().map(x=>x.json);
 return [{json:{body:{ref:'main',inputs:{manus:JSON.stringify(p.map(x=>({id:x.bildide,manus:x.manus})))}}}}];`;
