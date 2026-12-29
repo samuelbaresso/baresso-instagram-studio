@@ -1,5 +1,5 @@
 // Baressos redaktion: sju agenter diskuterar innan något når Tomas. Körs med node för prov, och bygger arbetsflödet till n8n.
-const FAKTA = require('./fakta.json'), KLIPP = require('./klipp.json'), PRODUKTER = require('./produkter.json');
+const FAKTA = require('./fakta.json'), KLIPP = require('./klipp.json'), PRODUKTER = require('./produkter.json'), KATEGORIER = Object.fromEntries(Object.entries(require('./lank.js').KATEGORIER).map(([k, v]) => [k || 'startsida', v]));
 const UNDERLAG = `const FAKTA=${JSON.stringify(FAKTA)};const KLIPP=${JSON.stringify(KLIPP)};const PRODUKTER=${JSON.stringify(PRODUKTER)};
 const rader=$('Tidigare inlägg').all().map(x=>x.json).filter(r=>r.amne&&!['ersatt','utkast_fel'].includes(r.status));
 rader.sort((a,b)=>new Date(a.planerad_tid)-new Date(b.planerad_tid));
@@ -14,6 +14,8 @@ FAKTABANK (enda tillåtna påståenden):
 \${Object.entries(FAKTA).map(([k,v])=>k+': '+v).join('\\n')}
 PRODUKTER (bara dessa):
 \${Object.entries(PRODUKTER).map(([k,v])=>k+': '+v.marke+' '+v.namn).join('\\n')}
+SIDOR ATT LÄNKA TILL:
+${Object.entries(KATEGORIER).map(([k, v]) => k + ': ' + v).join('\n')}
 FILMKLIPP (bara dessa nummer):
 \${Object.entries(KLIPP).map(([k,v])=>k+': '+v).join('\\n')}
 SENASTE OCH KOMMANDE INLÄGG:
@@ -32,12 +34,13 @@ TON: varm, rak och kunnig, som en frisör som svarar en kund. Inga utrop, klysch
 ALDRIG: pris, kronor, procent, rabatt, rea, kampanj. Medicinska påståenden. "Bäst", "garanterat". Yrkesprodukter för hemmabruk. Påhittade kunder, omdömen, siffror eller före- och efterbilder. Påståenden utan stöd i faktabanken.`;
 
 const FORMAT = `SVARSFORMAT: bara en JSON-lista, inget annat. Varje inlägg:
-{"nr":1,"format":"inlagg|reel|story","amne":"","budskap":"en mening","fakta":["F01"],"caption":"","hashtags":"#a #b #c","alt":"","look":"block|ren|ljus (bara reel)","bilder":[...] eller "scener":[...],"diskussion":"två korta meningar till ägaren: vad kritiken gällde och vad ni ändrade"}
+{"nr":1,"format":"inlagg|reel|story","amne":"","budskap":"en mening","fakta":["F01"],"caption":"","hashtags":"#a #b #c","alt":"","lank":"produkt eller en sida ur SIDOR ATT LÄNKA TILL","look":"block|ren|ljus (bara reel)","bilder":[...] eller "scener":[...],"diskussion":"två korta meningar till ägaren: vad kritiken gällde och vad ni ändrade"}
 BILDER (inlagg 3-7 st, story exakt 1): {"typ":"","ton":"rosa|cerise|svart|vit|sand","stil":"versal|mjuk","rubrik":"Rad ett|*Rad två*","text":"","klipp":[[nummer,1]],"produkter":["id"]}
 Typer: block (färgfält med jättetext, produkt stor på vitt; kräver produkter), vitt (produkt; kräver produkter), kort (produktkort över foto; kräver klipp och produkter), halv (foto över produkt; kräver båda), foto (helsida; kräver klipp), delad (foto över färgfält; kräver klipp), ram (text över inramat foto; kräver klipp), siffra (jättesiffra; kräver klipp och "siffra":"3"), rutnat (kräver 4 klipp och "etiketter":[4 ord]).
 Story ska vara typ block. Samma typ får inte ligga tre gånger i rad.
 SCENER (reel 4-6 st): {"klipp":[nummer,0],"tal":"det rösten säger, högst 170 tecken","rubrik":"bara i första scenen","stil":"versal|mjuk","produkter":["id"] bara i sista scenen}
-Rubrik: högst 2 rader med | emellan, högst 20 tecken per rad, *stjärnor* ger accentfärg. Text: högst 100 tecken. Högst 2 produkter per bild. Caption: första raden står på egna ben, sista är en fråga man vill svara på. Story har tom caption.`;
+Rubrik: högst 2 rader med | emellan, högst 20 tecken per rad, *stjärnor* ger accentfärg. Text: högst 100 tecken. Högst 2 produkter per bild. Caption: första raden står på egna ben, sista är en fråga man vill svara på. Story har tom caption.
+LANK styrs av innehållet: handlar inlägget om en enda produkt väljer du produkt. Handlar det om flera produkter eller ett råd väljer du den kategori som bäst hjälper den som blivit nyfiken. startsida bara när inget annat passar.`;
 
 const AGENTER = [
  ['Agent 1 Strategen', 'claude-sonnet-5-6', 4000, 'Du är strategen. Du vet vad som får folk att stanna, spara, skicka vidare och handla. Föreslå 10 idéer: 4 inlagg, 3 reel, 3 story. Titta på historiken och undvik ämnen, produkter och upplägg som nyss använts. Hälften råd, hälften produkt. För varje: format, budskap i en mening, varför någon bryr sig, faktanummer, produkt och tänkt utseende.',
@@ -61,6 +64,7 @@ const AGENTER = [
 // Gemensam kod för båda kontrollerna. Koden har sista ordet, inte agenterna.
 const REGELKOD = `const FAKTA=${JSON.stringify(Object.keys(FAKTA))},KLIPP=${JSON.stringify(Object.keys(KLIPP))},PRODUKTER=${JSON.stringify(PRODUKTER)};
 const FORBJUDET=[[/\\d\\s*(kr|kronor|sek)(?![a-zåäö])|(?<![a-zåäö])kr(?![a-zåäö])|:-/i,'pris'],[/\\d+\\s*%|(?<![a-zåäö])(rea|fynda)(?![a-zåäö])|rabatt|erbjudande|kampanj|sänkt/i,'rabatt'],[/(?<![a-zåäö])(bota|läker|behandlar)|mot håravfall|hårväxt|eksem|psoriasis|kliniskt/i,'medicinskt påstående'],[/bäst i sverige|sveriges bästa|garanterat|100 procent/i,'påstående utan bevis'],[/blekning|väteperoxid|oxidant/i,'yrkesprodukt']];
+const SIDOR=${JSON.stringify(Object.keys(KATEGORIER))};
 const KRAV={block:'p',vitt:'p',kort:'kp',halv:'kp',foto:'k',delad:'k',ram:'k',siffra:'k',rutnat:'k'},TONER=['rosa','cerise','svart','vit','sand'];
 const las=t=>{const a=t.indexOf('['),b=t.lastIndexOf(']');if(a<0||b<a)throw new Error('Agenten svarade inte med en lista');return JSON.parse(t.slice(a,b+1))};
 const svar=n=>$(n).first().json.content.map(c=>c.text||'').join('');
@@ -81,6 +85,7 @@ function granska(p){const f=[],ar=x=>Array.isArray(x)?x:[];
  });
  if(p.format==='reel'){if(!d[0]?.rubrik)f.push('första scenen saknar rubrik');if(new Set(d.map(q=>String(ar(q.klipp)[0]))).size<d.length)f.push('samma klipp används två gånger')}
  else if(d.some((q,i)=>i>1&&q.typ===d[i-1].typ&&q.typ===d[i-2].typ))f.push('samma upplägg tre gånger i rad');
+ const allaP=new Set(d.flatMap(q=>ar(q.produkter)));if(p.lank==='produkt'?allaP.size!==1:!SIDOR.includes(p.lank))f.push('länken saknas eller passar inte: välj produkt vid exakt en produkt, annars en kategori');
  return [...new Set(f)]}
 `;
 const KONTROLL1 = REGELKOD + `const poster=las(svar('Agent 5 Skaparen')).map((p,i)=>({...p,nr:i+1}));
@@ -99,7 +104,7 @@ return [...ord,...poster.filter(p=>p.format==='story')].map(p=>{const story=p.fo
  const id='r'+stamp+'-'+p.nr,B='https://samuelbaresso.github.io/baresso-instagram-studio/media/',mark=[...new Set(ids.map(x=>PRODUKTER[x].marke))];
  const manus={format:p.format,look:['block','ren','ljus'].includes(p.look)?p.look:'block',produktinlagg:ids.length>0,[p.format==='reel'?'scener':'bilder']:del};
  return {json:{status:'utkast',planerad_tid:DateTime.fromFormat(tid,'yyyy-MM-dd HH:mm',{zone:'Europe/Stockholm'}).toUTC().toISO(),typ:{inlagg:'CAROUSEL',reel:'REELS',story:'STORIES'}[p.format],amne:p.amne,caption:story?'':p.caption,hashtags:story?'':(p.hashtags||''),bildide:id,
-  kontrollera:(mark.length?'BILDRÄTT SAKNAS: '+mark.join(', ')+' | ':'')+p.budskap+' | Redaktionen: '+String(p.diskussion||'').slice(0,300)+' | Fakta: '+p.fakta.join(', '),produkt_id:ids.join(','),produkt_url:ids.map(x=>PRODUKTER[x].url).join(','),
+  kontrollera:(mark.length?'BILDRÄTT SAKNAS: '+mark.join(', ')+' | ':'')+p.budskap+' | Redaktionen: '+String(p.diskussion||'').slice(0,300)+' | Fakta: '+p.fakta.join(', '),produkt_id:ids.join(','),produkt_url:[...ids.map(x=>PRODUKTER[x].url),...(p.lank==='produkt'?[]:['https://www.baressoshop.se/'+(p.lank==='startsida'?'':p.lank)])].join(','),
   manus,filer:p.format==='reel'?[B+id+'.mp4']:d.map((_,i)=>B+id+'-'+(i+1)+'.jpg')}}}).filter(Boolean);`;
 const BESTALL = `const p=$('Välj ut och tidsätt').all().map(x=>x.json);
 return [{json:{body:{ref:'main',inputs:{manus:JSON.stringify(p.map(x=>({id:x.bildide,manus:x.manus})))}}}}];`;
