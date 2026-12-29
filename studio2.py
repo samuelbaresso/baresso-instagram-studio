@@ -8,7 +8,7 @@ from gor import SR, uri
 
 HAR = os.path.dirname(os.path.abspath(__file__))
 ARB = os.environ.get('ARBETSMAPP', f'{HAR}/arbete')
-TYPER = {'foto', 'delad', 'ram', 'sida', 'kort', 'vitt', 'rutnat', 'halv', 'siffra'}
+TYPER = {'foto', 'delad', 'ram', 'sida', 'kort', 'vitt', 'rutnat', 'halv', 'siffra', 'block'}
 LOOK = {'block', 'ren', 'ljus'}
 UTTAL = [(r'\bbaressoshop\.se\b', 'baresso shop punkt se'), (r'\bghd\b', 'g h d'), (r'\bKérastase\b', 'Kerastas'), (r'\bWella SP\b', 'Wella s p')]
 LUGNA = {'curious', 'warmly', 'friendly'}
@@ -50,7 +50,9 @@ def variation(poster):
     for i, p in enumerate(P):
         fore = [x for x in P[:i] if (x['format'] == 'story') == (p['format'] == 'story')][-3:]
         fel += [f"{p['id']} liknar {x['id']}" for x in fore if signatur(x) == signatur(p)]
-        k = str((p.get('bilder') or p['scener'])[0].get('klipp', [['-']])[0])
+        k = (p.get('bilder') or p['scener'])[0].get('klipp') or []
+        k = k[0][0] if k and isinstance(k[0], list) else (k[0] if k else None)
+        if k is None: continue
         if k in oppnar: fel.append(f"{p['id']} öppnar med samma klipp som {oppnar[k]}")
         oppnar[k] = p['id']
     return fel

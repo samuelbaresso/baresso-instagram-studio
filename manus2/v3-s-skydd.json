@@ -1,0 +1,24 @@
+{
+ "format": "story",
+ "look": "block",
+ "produktinlagg": true,
+ "bilder": [
+  {
+   "typ": "block",
+   "ton": "rosa",
+   "rubrik": "Skydda först.|*Platta sen.*",
+   "produkter": [
+    [
+     "401330",
+     "Balmain Paris",
+     "Thermal Protection Spray, 200 ml"
+    ],
+    [
+     "405518",
+     "ghd",
+     "Bodyguard, 50 ml"
+    ]
+   ]
+  }
+ ]
+}

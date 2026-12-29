@@ -1,0 +1,19 @@
+{
+ "format": "story",
+ "look": "block",
+ "produktinlagg": true,
+ "bilder": [
+  {
+   "typ": "block",
+   "ton": "svart",
+   "rubrik": "Har du|*5 minuter?*",
+   "produkter": [
+    [
+     "410232",
+     "Kérastase",
+     "Nutritive Masquintense, 200 ml"
+    ]
+   ]
+  }
+ ]
+}

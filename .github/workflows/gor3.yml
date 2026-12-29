@@ -1,0 +1,33 @@
+name: Bygg redaktionens inlägg
+run-name: Redaktionen
+on:
+  workflow_dispatch:
+    inputs:
+      manus: {description: "JSON-lista med id och manus", required: true}
+permissions: {contents: write}
+concurrency: {group: gor, cancel-in-progress: false}
+jobs:
+  gor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: Installera
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+          pip install -q playwright soundfile numpy pillow
+          playwright install --with-deps chromium
+      - name: Kontrollera och rendera
+        env: {MANUS: "${{ inputs.manus }}", BILDER: natet, ELEVENLABS_API_KEY: "${{ secrets.ELEVENLABS_API_KEY }}"}
+        run: |
+          printf '%s' "$MANUS" > manus.json
+          python bygg3.py manus.json
+      - name: Lägg ut på GitHub Pages
+        run: |
+          git fetch origin gh-pages:gh-pages 2>/dev/null && git worktree add sida gh-pages || mkdir -p sida
+          mkdir -p publicera/media && cp sida/media/* publicera/media/ 2>/dev/null || true
+          cp ut2/* publicera/media/ && touch publicera/.nojekyll
+          cd publicera && git init -q -b gh-pages && git add -A && git -c user.name=studio -c user.email=studio@users.noreply.github.com commit -qm "media"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" gh-pages

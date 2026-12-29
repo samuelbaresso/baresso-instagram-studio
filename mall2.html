@@ -28,7 +28,7 @@ const text=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\*([^*]+)\*/
 // Säkra ytor: Instagram lägger egna knappar överst och nederst på Stories och Reels
 const T=()=>hog?260:64,N=()=>hog?H-340:H-64;
 function foto(q,o,i=0){const f=e('div','f','',px(o));const m=new Image();m.src=B[q.klipp[i].join('@')];const fo=(q.fokusar||[])[i]||q.fokus;if(fo)m.style.objectPosition=fo;f.append(m);return f}
-function rub(q,o,max,maxH){const h=e('div','h '+(q.stil||'versal'),text(q.rubrik),px({left:64,right:64,...o}));let z=max;do{h.style.fontSize=z+'px';z-=2}while(z>54&&(h.offsetHeight>maxH||h.scrollWidth>h.clientWidth+1));return h}
+function rub(q,o,max,maxH){const h=e('div','h '+(q.stil||'versal'),text(q.rubrik),px({left:64,right:64,...o}));if(q.typ==='block')h.style.lineHeight=1.2;let z=max;do{h.style.fontSize=z+'px';z-=2}while(z>54&&(h.offsetHeight>maxH||h.scrollWidth>h.clientWidth+1));return h}
 function txt(q,o){return q.text?e('p','p',text(q.text),px({left:64,right:110,...o})):null}
 const logga=(o,farg)=>e('div','lg','',px({...o,...(farg?{color:farg}:{})}));
 // Produkten är ett låst lager: hela bilden på vitt, aldrig frilagd, färgad eller beskuren
@@ -49,6 +49,8 @@ const typer={
  vitt(q){Y.className=Y.className.replace(/vit|svart|sand|rosa|cerise/,'vit');logga({left:64,top:T()});const h=rub(q,{top:T()+92},hog?160:124,hog?460:320);const p=txt(q,{top:T()+92+h.offsetHeight+18});const y=(p?p.offsetTop+p.offsetHeight:h.offsetTop+h.offsetHeight)+24;produkter(q,{left:64,top:y,width:952,height:N()-y})},
  // Bild upptill, produkten på vitt under
  halv(q){Y.className=Y.className.replace(/vit|svart|sand|rosa|cerise/,'vit');const d=hog?580:500;foto(q,{left:0,top:0,width:1080,height:d});logga({left:64,top:T()},'#fff');const h=rub(q,{top:d+36},hog?120:92,hog?150:120);produkter(q,{left:64,top:d+36+h.offsetHeight+6,width:952,height:(hog?1390:N())-d-42-h.offsetHeight})},
+ // Färgblock med jättetext, produkten stor på vitt. Nedre färgfältet i Stories är platsen för länkdekalen
+ block(q){const d=hog?800:600,b=hog?1400:H-64;logga({left:64,top:T()});const v=e('div','pk','',px({left:0,top:d,width:1080,height:b-d}));const h=rub(q,{top:T()+84},hog?225:180,d-T()-84-24);v.remove();produkter(q,{left:0,top:d,width:1080,height:b-d})},
  // Jättesiffra fylld med en bild
  siffra(q){logga({left:64,top:T()});const s=e('div','sf',q.siffra,{backgroundImage:`url(${B[q.klipp[0].join('@')]})`,height:H*.62+'px',top:T()+40+'px',fontSize:H*.6+'px',backgroundPosition:q.fokus||'50% 40%'});const p=txt(q,{}),h=rub(q,{},130,300);let y=N();if(p){y-=p.offsetHeight;p.style.top=y+'px';y-=18}h.style.top=y-h.offsetHeight+'px'},
  // Fyra bilder med etikett
