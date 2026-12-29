@@ -1,0 +1,21 @@
+name: Produktfil
+on:
+  workflow_dispatch:
+  schedule: [{cron: "23 2 * * *"}]
+permissions: {contents: write}
+concurrency: {group: produktfil, cancel-in-progress: false}
+jobs:
+  fil:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          pip install -q pillow
+          python produktfil.py /tmp/katalog
+          git fetch -q --depth 1 origin gh-pages && git worktree add -q sida FETCH_HEAD
+          mkdir -p sida/katalog && cp /tmp/katalog/* sida/katalog/
+          cd sida && git add katalog
+          git diff --cached --quiet && exit 0
+          git -c user.name=studio -c user.email=studio@users.noreply.github.com commit -qm "produktfil"
+          git push -q origin HEAD:gh-pages

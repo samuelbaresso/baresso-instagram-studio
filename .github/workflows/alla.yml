@@ -23,7 +23,7 @@ jobs:
       - name: Lägg ut på GitHub Pages
         run: |
           git fetch origin gh-pages:gh-pages 2>/dev/null && git worktree add sida gh-pages || mkdir -p sida
-          mkdir -p publicera/media && cp sida/media/* publicera/media/ 2>/dev/null; cp sida/index.html sida/lage.json publicera/ 2>/dev/null || true
+          mkdir -p publicera/media && cp sida/media/* publicera/media/ 2>/dev/null; cp -r sida/index.html sida/lage.json sida/katalog publicera/ 2>/dev/null || true
           cp ut/* publicera/media/ && touch publicera/.nojekyll
           cd publicera && git init -q -b gh-pages && git add -A && git -c user.name=studio -c user.email=studio@users.noreply.github.com commit -qm "utkast"
           git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" gh-pages

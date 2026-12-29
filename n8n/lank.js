@@ -17,7 +17,7 @@ const lista=RADER.map(r=>r.json);
 const kort=h=>{const r=lista.find(r=>r.bildide&&(h.includes('/media/'+r.bildide+'-')||h.includes('/media/'+r.bildide+'.')));if(!r)return h;
  const l=lankar(r),p=l.filter(x=>x.slag==='Produkt'),m=mal(r),a=x=>'<a href="'+rensa(x.u)+'" target="_blank" rel="noopener">'+rensa(x.namn)+'</a>',st=r.typ==='STORIES';let t='<div class="lk"><b>Länkar</b>';
  if(!l.length)t+='<p><i>Ingen länk vald.</i></p>';
- else if(st)t+='<p>Länk i profilen: '+(m?a(m)+' ('+m.slag.toLowerCase()+')':p.map(a).join(', '))+'<br>Läggs på länksidan automatiskt när Storyn har publicerats.</p>';
+ else if(st)t+='<p>Handlar om: '+(m?a(m)+' ('+m.slag.toLowerCase()+')':p.map(a).join(', '))+'<br>Kan inte tryckas på i Storyn. Där står baressoshop.se · länk i profilen.</p>';
  else t+=(p.length?'<p>Produkttaggar på Instagram: '+p.map(a).join(', ')+'<br><i>Inte klart än.</i> Kräver Metas produktkatalog.</p>':'')+(m?'<p>Knapplänk: '+a(m)+' ('+m.slag.toLowerCase()+')<br>Följer med i texten på Facebook. På Instagram går bara produkter att tagga.</p>':'');
  t+='</div>';const k=h.search(/<div class="?kn/);if(k>=0)h=h.slice(0,k)+t+h.slice(k);
  return h};
