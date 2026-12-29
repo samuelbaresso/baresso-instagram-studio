@@ -17,7 +17,7 @@ def hamta(i, mapp):
     os.makedirs(mapp, exist_ok=True)
     if os.path.exists(ut):
         return ut
-    form = ['-an', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20', '-pix_fmt', 'yuv420p', '-g', '15', ut + '.tmp.mp4']
+    form = ['-an', '-color_range', 'tv', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20', '-pix_fmt', 'yuv420p', '-g', '15', ut + '.tmp.mp4']
     if os.environ.get('PROVKLIPP') == 'true':
         f = ['0x8a6f60', '0x5d6b73', '0xb59a86', '0x3d3a45', '0x9fa39a'][int(i) % 5]
         subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 'lavfi', '-i', f'gradients=s=1080x1920:c0={f}:c1=0xe8ddd3:x0=0:y0=0:x1=1080:y1=1920:r=30:d=14', '-vf', f"drawtext=text='PROV {i}':fontsize=50:x=(w-tw)/2:y=h*.42:fontcolor=white@.5", *form], check=True)
@@ -33,7 +33,7 @@ def hamta(i, mapp):
                     raise SystemExit(f'Klippet {i} gick inte att hämta: {e}')
                 time.sleep(4 * (n + 1))
         open(ut + '.ra', 'wb').write(d)
-        subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', ut + '.ra', '-t', '14', '-vf', 'fps=30,scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,setsar=1', *form], check=True)
+        subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', ut + '.ra', '-t', '14', '-vf', 'fps=30,scale=1080:1920:force_original_aspect_ratio=increase:out_range=tv:out_color_matrix=bt709,format=yuv420p,crop=1080:1920,setsar=1,setparams=range=tv:colorspace=bt709:color_primaries=bt709:color_trc=bt709', *form], check=True)
         os.remove(ut + '.ra')
     os.replace(ut + '.tmp.mp4', ut)
     return ut

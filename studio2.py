@@ -150,7 +150,7 @@ def reel(m, ut):
                 inn.extend(['-loop', '1', '-framerate', '30', '-t', f'{L}', '-i', fil])
                 f.append(f"[{nu}][{n}:v]overlay=x={x}:y='{y}':enable='{villkor}'[l{n}]")
                 nu, n = f'l{n}', n + 1
-            pa(lager({'logga': 1, **({'rubrik': s['rubrik'], 'stil': s.get('stil')} if s.get('rubrik') else {})}, bas + '-h.png'), f'gte(t,{0 if i == 0 else .1})')
+            pa(lager({'logga': 1, 'look': m.get('look'), **({'rubrik': s['rubrik'], 'stil': s.get('stil')} if s.get('rubrik') else {})}, bas + '-h.png'), f'gte(t,{0 if i == 0 else .1})')
             if s.get('produkter'):
                 pa(lager({'produkter': s['produkter'], 'bilder': prod}, bas + '-p.png'), 'gte(t,0)', y="1500*pow(1-min(t/0.55,1),4)")
             d = delar(re.sub(r'\[[^\]]*\]\s*', '', s['tal']))
@@ -159,7 +159,7 @@ def reel(m, ut):
                 t2 = t + s['rl'] * len(c) / tot
                 pa(lager({'cap': c, 'look': m.get('look')}, f'{bas}-c{j}.png'), f'between(t,{t:.3f},{(t2 if j < len(d) - 1 else L) - .001:.3f})')
                 t = t2
-            subprocess.run(['ffmpeg', '-y', '-v', 'error', *inn, '-filter_complex', ';'.join(f) + f';[{nu}]format=yuv420p[ut]', '-map', '[ut]', '-t', f'{L}', '-r', '30', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '19', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', bas + '.mp4'], check=True)
+            subprocess.run(['ffmpeg', '-y', '-v', 'error', *inn, '-filter_complex', ';'.join(f) + f';[{nu}]format=yuv420p,setparams=range=tv:colorspace=bt709:color_primaries=bt709:color_trc=bt709[ut]', '-map', '[ut]', '-t', f'{L}', '-r', '30', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '19', '-color_range', 'tv', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', bas + '.mp4'], check=True)
             filer.append(os.path.abspath(bas + '.mp4'))
         w.close()
     # Ljud: rösten överst, egen musik lågt under

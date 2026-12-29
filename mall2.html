@@ -27,7 +27,7 @@ const px=o=>Object.fromEntries(Object.entries(o).map(([k,v])=>[k,typeof v==='num
 const text=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\*([^*]+)\*/g,'<em>$1</em>').replace(/\|/g,'<br>');
 // Säkra ytor: Instagram lägger egna knappar överst och nederst på Stories och Reels
 const T=()=>hog?260:64,N=()=>hog?H-340:H-64;
-function foto(q,o,i=0){const f=e('div','f','',px(o));const m=new Image();m.src=B[q.klipp[i].join('@')];if(q.fokus)m.style.objectPosition=q.fokus;f.append(m);return f}
+function foto(q,o,i=0){const f=e('div','f','',px(o));const m=new Image();m.src=B[q.klipp[i].join('@')];const fo=(q.fokusar||[])[i]||q.fokus;if(fo)m.style.objectPosition=fo;f.append(m);return f}
 function rub(q,o,max,maxH){const h=e('div','h '+(q.stil||'versal'),text(q.rubrik),px({left:64,right:64,...o}));let z=max;do{h.style.fontSize=z+'px';z-=2}while(z>54&&(h.offsetHeight>maxH||h.scrollWidth>h.clientWidth+1));return h}
 function txt(q,o){return q.text?e('p','p',text(q.text),px({left:64,right:110,...o})):null}
 const logga=(o,farg)=>e('div','lg','',px({...o,...(farg?{color:farg}:{})}));
@@ -60,7 +60,7 @@ window.rita=async(q,format,prod,bilder)=>{P=prod;B=bilder;hog=format!=='inlagg';
 window.lager=async q=>{hog=true;H=1920;Y.innerHTML='';Y.style.cssText='';Y.className='hog genom';for(const f of['600 100px Antonio','700 40px Manrope'])await document.fonts.load(f,'ÅÄÖabc');
  if(q.logga)logga({left:64,top:260});
  if(q.rubrik){e('div','sk','',{background:'linear-gradient(180deg,rgba(0,0,0,.72),rgba(0,0,0,.55) 38%,rgba(0,0,0,0) 62%)',zIndex:-1});rub(q,{top:q.stil==='mjuk'?420:350,right:110},q.stil==='mjuk'?128:190,620)}
- if(q.look==='ren'&&q.cap)e('div','sk','',{background:'linear-gradient(180deg,rgba(0,0,0,0) 56%,rgba(0,0,0,.5) 66%,rgba(0,0,0,.5))',zIndex:-1});if(q.cap)e('div','cap '+(q.look||''),'<span>'+text(q.cap)+'</span>',{bottom:'520px'});
+ if(q.look==='ren'&&q.logga)e('div','sk','',{background:'linear-gradient(180deg,rgba(0,0,0,0) 56%,rgba(0,0,0,.5) 66%,rgba(0,0,0,.5))',zIndex:-1});if(q.cap)e('div','cap '+(q.look||''),'<span>'+text(q.cap)+'</span>',{bottom:'520px'});
  if(q.produkter){P=q.bilder;produkter(q,{left:64,top:380,width:952,height:790})}
  await Promise.all([...document.images].map(i=>i.decode()));return kolla()};
 function kolla(){const fel=[],R=x=>x.getBoundingClientRect(),yta=[...Y.querySelectorAll('.h,.p,.cap,.pk')];

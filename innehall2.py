@@ -17,10 +17,10 @@ POSTER = [
   text='Vilket av de tre gör du?\n\n1. Plattar fuktigt hår\n2. Kör på högsta värmen\n3. Hoppar över värmeskyddet\n\nTorrt hår, låg eller medelhög värme och skydd innan. Det är hela grejen.\n\nI filmen: ghd Bodyguard och Balmain Thermal Protection Spray.\n\n' + KA, taggar='#plattång #värmeskydd #ghd #balmainhair #hårtips', alt='Film med röst om tre misstag med plattång: fuktigt hår, för hög värme och inget värmeskydd.'),
  dict(id='v2-ditt-har', datum='2027-01-07 18:30', amne='Vilket hår har du?', budskap='Hitta produkten som passar ditt hår.', format='inlagg', fakta=['F20', 'F23', 'F24', 'F08'], produkter=['410232', '404791', '382938', '405518'], bilder=[
   dict(typ='rutnat', ton='vit', stil='mjuk', rubrik='Vilket hår har du?', klipp=[[6663659, 1], [7049300, 1], [4723571, 1], [7440200, 1]], etiketter=['Torrt', 'Lockigt', 'Blont', 'Plattat']),
-  dict(typ='kort', stil='mjuk', rubrik='Torrt och fint?|Ge det en inpackning.', klipp=[[6663659, 1]], produkter=[KER]),
-  dict(typ='halv', rubrik='Lockigt? Ge det glans.', klipp=[[7049300, 1]], produkter=[LPO]),
-  dict(typ='kort', stil='mjuk', rubrik='Blont?|Håll tonen kall.', klipp=[[4723571, 1]], produkter=[WEL]),
-  dict(typ='halv', rubrik='Plattar du? Skydda först.', klipp=[[7440200, 1]], produkter=[GHD])],
+  dict(typ='halv', fokus='50% 32%', rubrik='Torrt? Ta en inpackning.', klipp=[[6663659, 1]], produkter=[KER]),
+  dict(typ='kort', stil='mjuk', rubrik='Lockigt?|Ge det glans.', klipp=[[6706805, 1]], produkter=[LPO]),
+  dict(typ='halv', fokus='50% 14%', rubrik='Blont? Håll tonen kall.', klipp=[[4723571, 1]], produkter=[WEL]),
+  dict(typ='kort', stil='mjuk', rubrik='Plattar du?|Skydda först.', klipp=[[27573266, 1]], produkter=[GHD])],
   text='Torrt, lockigt, blont eller plattat? Svep till ditt hår, så ser du vad vi hade valt.\n\nHar du mer än ett? Skriv vilka, så hjälper vi dig att välja.', taggar='#hårvård #hårtyp #lockigthår #blonthår #torrthår', alt='Karusell med fyra hårtyper och en produkt till varje: torrt, lockigt, blont och plattat hår.'),
  dict(id='v2-torrschampo', datum='2027-01-09 11:00', amne='Du borstar för tidigt', budskap='Torrschampo behöver tid innan du borstar.', format='reel', fakta=['F14', 'F15', 'F16'], produkter=['416765', '395424'], look='ren', scener=[
   dict(klipp=[9474122, 0], stil='mjuk', rubrik='Du borstar *för tidigt*', tal='Sprayar du torrschampo och borstar direkt? Då hinner det inte göra jobbet.'),
@@ -50,9 +50,9 @@ POSTER = [
   dict(typ='foto', stil='mjuk', rubrik='Vilken slutar du med?', text='Skriv 1, 2 eller 3.', klipp=[[6706805, 1]])],
   text='Bästa hårvården i januari är gratis: sluta med det som sliter.\n\n1. Plattång varje dag\n2. Hundra borsttag\n3. Stram tofs\n\nVilken blir svårast för dig?\n\n' + KA, taggar='#hårvård #hårtips #slitethår', alt='Karusell om tre vanor som sliter på håret: plattång varje dag, hundra borsttag och stram tofs.'),
  dict(id='v2-s-skydd', datum='2027-01-06 12:00', amne='Värmeskydd före plattång', budskap='Skydda först, platta sedan.', format='story', fakta=['F08', 'F22'], produkter=['401330'], bilder=[
-  dict(typ='kort', rubrik='Skydda först.|Platta sen.', klipp=[[7440200, 1]], produkter=[BAL])], text='', taggar='', alt='Story om att använda värmeskydd före plattång, med Balmain Thermal Protection Spray.'),
+  dict(typ='kort', rubrik='Skydda först.|Platta sen.', klipp=[[27523010, 1]], produkter=[BAL])], text='', taggar='', alt='Story om att använda värmeskydd före plattång, med Balmain Thermal Protection Spray.'),
  dict(id='v2-s-lockar', datum='2027-01-11 12:00', amne='Olja för lockar', budskap='En hårolja gjord för lockar.', format='story', fakta=['F23'], produkter=['404791'], bilder=[
-  dict(typ='halv', rubrik='En olja för *lockar*', klipp=[[7626945, 1]], produkter=[LPO])], text='', taggar='', alt='Story om Living Proof Curl Moisturizing Shine Oil för vågor och lockar.'),
+  dict(typ='halv', rubrik='En olja för *lockar*', fokus='50% 12%', klipp=[[7626945, 1]], produkter=[LPO])], text='', taggar='', alt='Story om Living Proof Curl Moisturizing Shine Oil för vågor och lockar.'),
 ]
 
 

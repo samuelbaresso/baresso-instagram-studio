@@ -34,9 +34,9 @@
    ]
   },
   {
-   "typ": "kort",
-   "stil": "mjuk",
-   "rubrik": "Torrt och fint?|Ge det en inpackning.",
+   "typ": "halv",
+   "fokus": "50% 32%",
+   "rubrik": "Torrt? Ta en inpackning.",
    "klipp": [
     [
      6663659,
@@ -52,11 +52,12 @@
    ]
   },
   {
-   "typ": "halv",
-   "rubrik": "Lockigt? Ge det glans.",
+   "typ": "kort",
+   "stil": "mjuk",
+   "rubrik": "Lockigt?|Ge det glans.",
    "klipp": [
     [
-     7049300,
+     6706805,
      1
     ]
    ],
@@ -69,9 +70,9 @@
    ]
   },
   {
-   "typ": "kort",
-   "stil": "mjuk",
-   "rubrik": "Blont?|Håll tonen kall.",
+   "typ": "halv",
+   "fokus": "50% 14%",
+   "rubrik": "Blont? Håll tonen kall.",
    "klipp": [
     [
      4723571,
@@ -87,11 +88,12 @@
    ]
   },
   {
-   "typ": "halv",
-   "rubrik": "Plattar du? Skydda först.",
+   "typ": "kort",
+   "stil": "mjuk",
+   "rubrik": "Plattar du?|Skydda först.",
    "klipp": [
     [
-     7440200,
+     27573266,
      1
     ]
    ],
