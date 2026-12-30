@@ -7,7 +7,7 @@
   "kategori": "Hårolja",
   "platser": {
    "Hårolja": 2,
-   "Hårserum": 2
+   "Hårserum": 3
   }
  },
  "401958": {
@@ -20,21 +20,21 @@
    "Hårolja": 3
   }
  },
- "415445": {
-  "marke": "Kérastase",
-  "namn": "Gloss Absolu Glaze Drops Hair Oil 45 ML",
-  "url": "https://www.baressoshop.se/har/styling/utslaetande-anti-friss/kerastase-gloss-absolu-glaze-drops-hair-oil-45ml",
-  "bild": "https://www.baressoshop.se/img/p/6/9/9/4/2/69942.webp",
-  "kategori": "Hårolja",
-  "platser": {
-   "Hårolja": 4
-  }
- },
  "401859": {
   "marke": "Olaplex",
   "namn": "No.7 Bonding Oil 30 ml",
   "url": "https://www.baressoshop.se/har/ovriga/harolja-silkesdroppar/olaplex-no7-bonding-oil-30ml",
   "bild": "https://www.baressoshop.se/img/p/4/2/7/7/2/42772.webp",
+  "kategori": "Hårolja",
+  "platser": {
+   "Hårolja": 4
+  }
+ },
+ "415445": {
+  "marke": "Kérastase",
+  "namn": "Gloss Absolu Glaze Drops Hair Oil 45 ML",
+  "url": "https://www.baressoshop.se/har/styling/utslaetande-anti-friss/kerastase-gloss-absolu-glaze-drops-hair-oil-45ml",
+  "bild": "https://www.baressoshop.se/img/p/6/9/9/4/2/69942.webp",
   "kategori": "Hårolja",
   "platser": {
    "Hårolja": 5
@@ -60,16 +60,6 @@
    "Hårolja": 12
   }
  },
- "389957": {
-  "marke": "Maria Nila",
-  "namn": "True Soft Argan Oil 100 ml",
-  "url": "https://www.baressoshop.se/har/ovriga/harolja-silkesdroppar/maria-nila-true-soft-argan-oil-100ml",
-  "bild": "https://www.baressoshop.se/img/p/6/0/4/6/4/60464.webp",
-  "kategori": "Hårolja",
-  "platser": {
-   "Hårolja": 14
-  }
- },
  "409071": {
   "marke": "Wella Professionals",
   "namn": "Color Fresh Mask Chocolate 150 ml",
@@ -90,16 +80,6 @@
    "Inpackning": 2
   }
  },
- "416237": {
-  "marke": "Wella Professionals",
-  "namn": "Color Fresh Mask Pearl Blond 500 ml",
-  "url": "https://www.baressoshop.se/har/faergning/pigment-inpackning/color-fresh-mask-pearl-blond-500-ml",
-  "bild": "https://www.baressoshop.se/img/p/7/1/1/1/5/71115.webp",
-  "kategori": "Inpackning",
-  "platser": {
-   "Inpackning": 3
-  }
- },
  "405486": {
   "marke": "L'Oréal Professionnel",
   "namn": "Metal DX Mask 250 ml",
@@ -107,17 +87,17 @@
   "bild": "https://www.baressoshop.se/img/p/4/9/3/0/9/49309.webp",
   "kategori": "Inpackning",
   "platser": {
-   "Inpackning": 4
+   "Inpackning": 3
   }
  },
- "416010": {
-  "marke": "Björk",
-  "namn": "Hydrating FUKT Treatment 75 ml",
-  "url": "https://www.baressoshop.se/har/behandling/skadat-behandlat/bjoerk-hydrating-fukt-treatment-75-ml",
-  "bild": "https://www.baressoshop.se/img/p/7/0/5/1/0/70510.webp",
+ "416237": {
+  "marke": "Wella Professionals",
+  "namn": "Color Fresh Mask Pearl Blond 500 ml",
+  "url": "https://www.baressoshop.se/har/faergning/pigment-inpackning/color-fresh-mask-pearl-blond-500-ml",
+  "bild": "https://www.baressoshop.se/img/p/7/1/1/1/5/71115.webp",
   "kategori": "Inpackning",
   "platser": {
-   "Inpackning": 5
+   "Inpackning": 4
   }
  },
  "414024": {
@@ -125,6 +105,16 @@
   "namn": "Anti-Breakage Strengthening Mask 150 ml",
   "url": "https://www.baressoshop.se/har/behandling/skadat-behandlat/nioxin-anti-breakage-strengthening-mask-150-ml",
   "bild": "https://www.baressoshop.se/img/p/6/6/1/3/7/66137.webp",
+  "kategori": "Inpackning",
+  "platser": {
+   "Inpackning": 5
+  }
+ },
+ "416010": {
+  "marke": "Björk",
+  "namn": "Hydrating FUKT Treatment 75 ml",
+  "url": "https://www.baressoshop.se/har/behandling/skadat-behandlat/bjoerk-hydrating-fukt-treatment-75-ml",
+  "bild": "https://www.baressoshop.se/img/p/7/0/5/1/0/70510.webp",
   "kategori": "Inpackning",
   "platser": {
    "Inpackning": 6
@@ -160,16 +150,6 @@
    "Inpackning": 10
   }
  },
- "416767": {
-  "marke": "Amika",
-  "namn": "Soulfood Nourishing Mask 100 ml",
-  "url": "https://www.baressoshop.se/har/behandling/friss/amika-soulfood-nourishing-mask-100-ml",
-  "bild": "https://www.baressoshop.se/img/p/7/2/6/1/1/72611.webp",
-  "kategori": "Inpackning",
-  "platser": {
-   "Inpackning": 11
-  }
- },
  "416234": {
   "marke": "Wella Professionals",
   "namn": "Color Fresh Mask Golden Gloss 500 ml",
@@ -177,7 +157,7 @@
   "bild": "https://www.baressoshop.se/img/p/7/1/1/1/8/71118.webp",
   "kategori": "Inpackning",
   "platser": {
-   "Inpackning": 12
+   "Inpackning": 11
   }
  },
  "416238": {
@@ -187,7 +167,17 @@
   "bild": "https://www.baressoshop.se/img/p/7/1/1/1/4/71114.webp",
   "kategori": "Inpackning",
   "platser": {
-   "Inpackning": 13
+   "Inpackning": 12
+  }
+ },
+ "416767": {
+  "marke": "Amika",
+  "namn": "Soulfood Nourishing Mask 100 ml",
+  "url": "https://www.baressoshop.se/har/behandling/friss/amika-soulfood-nourishing-mask-100-ml",
+  "bild": "https://www.baressoshop.se/img/p/7/2/6/1/1/72611.webp",
+  "kategori": "Inpackning",
+  "platser": {
+   "Inpackning": 14
   }
  },
  "416850": {
@@ -207,17 +197,7 @@
   "bild": "https://www.baressoshop.se/img/p/7/8/3/5/0/78350.webp",
   "kategori": "Leave-in",
   "platser": {
-   "Leave-in": 4
-  }
- },
- "416343": {
-  "marke": "Joico",
-  "namn": "K-Pak Color Therapy Luster Lock Multi-Perfector 50 ml",
-  "url": "https://www.baressoshop.se/har/behandling/faergat/joico-k-pak-color-therapy-luster-lock-multi-perfector-50ml",
-  "bild": "https://www.baressoshop.se/img/p/7/1/5/0/1/71501.webp",
-  "kategori": "Leave-in",
-  "platser": {
-   "Leave-in": 6
+   "Leave-in": 2
   }
  },
  "400135": {
@@ -225,6 +205,16 @@
   "namn": "Wella Care INVIGO Nutri-Enrich Frizz Control Cream 150 ml",
   "url": "https://www.baressoshop.se/har/styling/wella-care-invigo-nutri-enrich-frizz-control-cream-150ml",
   "bild": "https://www.baressoshop.se/img/p/7/0/8/8/2/70882.webp",
+  "kategori": "Leave-in",
+  "platser": {
+   "Leave-in": 5
+  }
+ },
+ "416343": {
+  "marke": "Joico",
+  "namn": "K-Pak Color Therapy Luster Lock Multi-Perfector 50 ml",
+  "url": "https://www.baressoshop.se/har/behandling/faergat/joico-k-pak-color-therapy-luster-lock-multi-perfector-50ml",
+  "bild": "https://www.baressoshop.se/img/p/7/1/5/0/1/71501.webp",
   "kategori": "Leave-in",
   "platser": {
    "Leave-in": 7
@@ -238,16 +228,6 @@
   "kategori": "Leave-in",
   "platser": {
    "Leave-in": 9
-  }
- },
- "416226": {
-  "marke": "SACHAJUAN",
-  "namn": "Leave In Conditioner 250 ml",
-  "url": "https://www.baressoshop.se/har/balsam/leavein/sachajuan-leave-in-conditioner-250-ml",
-  "bild": "https://www.baressoshop.se/img/p/7/1/0/4/9/71049.webp",
-  "kategori": "Leave-in",
-  "platser": {
-   "Leave-in": 12
   }
  },
  "402236": {
@@ -267,7 +247,7 @@
   "bild": "https://www.baressoshop.se/img/p/7/9/4/2/0/79420.webp",
   "kategori": "Hårserum",
   "platser": {
-   "Hårserum": 3
+   "Hårserum": 2
   }
  },
  "410324": {
@@ -300,11 +280,11 @@
    "Hårserum": 9
   }
  },
- "414027": {
-  "marke": "Nioxin",
-  "namn": "Hair Booster Serum 100 ml",
-  "url": "https://www.baressoshop.se/har/styling/leave-in-serum/nioxin-hair-booster-serum-100-ml",
-  "bild": "https://www.baressoshop.se/img/p/6/6/1/2/5/66125.webp",
+ "390315": {
+  "marke": "Kérastase",
+  "namn": "Resistance Serum Thérapiste 30 ml (Level 3-4)",
+  "url": "https://www.baressoshop.se/har/styling/leave-in-serum/kerastase-resistance-serum-therapiste-30ml-level-3-4",
+  "bild": "https://www.baressoshop.se/img/p/5/7/3/6/4/57364.webp",
   "kategori": "Hårserum",
   "platser": {
    "Hårserum": 10
@@ -351,7 +331,7 @@
   "kategori": "Värmeskydd",
   "platser": {
    "Värmeskydd": 8,
-   "Hårspray": 1
+   "Hårspray": 2
   }
  },
  "411043": {
@@ -381,7 +361,7 @@
   "bild": "https://www.baressoshop.se/img/p/5/9/0/6/8/59068.webp",
   "kategori": "Hårspray",
   "platser": {
-   "Hårspray": 7
+   "Hårspray": 8
   }
  },
  "411962": {
@@ -391,7 +371,7 @@
   "bild": "https://www.baressoshop.se/img/p/6/1/3/1/0/61310.webp",
   "kategori": "Hårspray",
   "platser": {
-   "Hårspray": 10
+   "Hårspray": 9
   }
  },
  "414254": {
@@ -421,17 +401,7 @@
   "bild": "https://www.baressoshop.se/img/p/7/2/5/9/4/72594.webp",
   "kategori": "Volym",
   "platser": {
-   "Volym": 8
-  }
- },
- "380766": {
-  "marke": "Kevin Murphy",
-  "namn": "Hair.Resort.Spray 150 ml",
-  "url": "https://www.baressoshop.se/har/styling/saltvattenkaensla/kevin-murphy-hairresortspray-150ml",
-  "bild": "https://www.baressoshop.se/img/p/3/8/2/5/0/38250.webp",
-  "kategori": "Volym",
-  "platser": {
-   "Volym": 10
+   "Volym": 6
   }
  },
  "418195": {
@@ -471,7 +441,7 @@
   "bild": "https://www.baressoshop.se/img/p/7/3/1/0/2/73102.webp",
   "kategori": "Vax",
   "platser": {
-   "Vax": 4
+   "Vax": 3
   }
  },
  "418929": {
@@ -512,7 +482,7 @@
   "kategori": "Saltvattenspray",
   "platser": {
    "Saltvattenspray": 2,
-   "Parfym unisex": 8
+   "Parfym unisex": 7
   }
  },
  "396218": {
@@ -522,7 +492,7 @@
   "bild": "https://www.baressoshop.se/img/p/7/2/1/2/7/72127.webp",
   "kategori": "Saltvattenspray",
   "platser": {
-   "Saltvattenspray": 4
+   "Saltvattenspray": 6
   }
  },
  "419235": {
@@ -532,7 +502,7 @@
   "bild": "https://www.baressoshop.se/img/p/7/7/3/5/2/77352.webp",
   "kategori": "Schampo",
   "platser": {
-   "Schampo": 2
+   "Schampo": 1
   }
  },
  "401953": {
@@ -563,19 +533,8 @@
   "bild": "https://www.baressoshop.se/img/p/7/3/1/7/3/73173.webp",
   "kategori": "Schampo",
   "platser": {
-   "Schampo": 6,
-   "Balsam": 3
-  }
- },
- "419552": {
-  "marke": "Redken",
-  "namn": "Acidic Bonding Concentrate Holiday Kit 2026",
-  "url": "https://www.baressoshop.se/fynda/presentboxar-presenttips/redken-acidic-bonding-concentrate-holiday-kit-2026-300300150-ml-harvardsset",
-  "bild": "https://www.baressoshop.se/img/p/7/7/9/5/0/77950.webp",
-  "kategori": "Schampo",
-  "platser": {
-   "Schampo": 9,
-   "Balsam": 6
+   "Schampo": 7,
+   "Balsam": 4
   }
  },
  "379991": {
@@ -585,7 +544,7 @@
   "bild": "https://www.baressoshop.se/img/p/3/8/2/8/5/38285.webp",
   "kategori": "Schampo",
   "platser": {
-   "Schampo": 11
+   "Schampo": 10
   }
  },
  "412242": {
@@ -595,7 +554,18 @@
   "bild": "https://www.baressoshop.se/img/p/6/2/0/8/7/62087.webp",
   "kategori": "Schampo",
   "platser": {
-   "Schampo": 12
+   "Schampo": 11
+  }
+ },
+ "419552": {
+  "marke": "Redken",
+  "namn": "Acidic Bonding Concentrate Holiday Kit 2026",
+  "url": "https://www.baressoshop.se/fynda/presentboxar-presenttips/redken-acidic-bonding-concentrate-holiday-kit-2026-300300150-ml-harvardsset",
+  "bild": "https://www.baressoshop.se/img/p/7/7/9/5/0/77950.webp",
+  "kategori": "Schampo",
+  "platser": {
+   "Schampo": 14,
+   "Balsam": 7
   }
  },
  "412010": {
@@ -603,10 +573,19 @@
   "namn": "Extreme Length DUO 300 ml",
   "url": "https://www.baressoshop.se/har/schampo-och-balsam/redken-extreme-length-duo",
   "bild": "https://www.baressoshop.se/img/p/6/1/4/6/0/61460.webp",
-  "kategori": "Schampo",
+  "kategori": "Balsam",
   "platser": {
-   "Schampo": 15,
    "Balsam": 8
+  }
+ },
+ "403625": {
+  "marke": "Wella Professionals",
+  "namn": "Fusion Duo 1000 ml",
+  "url": "https://www.baressoshop.se/har/schampo/skadat-behandlat/wella-professionals-fusion-duo-1000ml",
+  "bild": "https://www.baressoshop.se/img/p/4/6/4/0/0/46400.webp",
+  "kategori": "Balsam",
+  "platser": {
+   "Balsam": 10
   }
  },
  "415448": {
@@ -619,11 +598,11 @@
    "Balsam": 11
   }
  },
- "403625": {
+ "380594": {
   "marke": "Wella Professionals",
-  "namn": "Fusion Duo 1000 ml",
-  "url": "https://www.baressoshop.se/har/schampo/skadat-behandlat/wella-professionals-fusion-duo-1000ml",
-  "bild": "https://www.baressoshop.se/img/p/4/6/4/0/0/46400.webp",
+  "namn": "INVIGO Enrich Conditioner 1000 ml",
+  "url": "https://www.baressoshop.se/har/balsam/faergat/wella-professionals-invigo-nutri-enrich-deep-nourishing-conditioner-1000ml",
+  "bild": "https://www.baressoshop.se/img/p/6/6/9/5/0/66950.webp",
   "kategori": "Balsam",
   "platser": {
    "Balsam": 12
@@ -659,6 +638,16 @@
    "Silverschampo": 3
   }
  },
+ "408573": {
+  "marke": "Fudge",
+  "namn": "Clean Blonde Everyday Shampoo 250 ml",
+  "url": "https://www.baressoshop.se/har/schampo/blont-silver/fudge-clean-blonde-everyday-shampoo-250ml",
+  "bild": "https://www.baressoshop.se/img/p/5/3/9/2/0/53920.webp",
+  "kategori": "Silverschampo",
+  "platser": {
+   "Silverschampo": 5
+  }
+ },
  "419413": {
   "marke": "Evo",
   "namn": "Fabuloso Platinum Blonde Toning Shampoo 30 ml",
@@ -666,7 +655,7 @@
   "bild": "https://www.baressoshop.se/img/p/7/7/8/1/8/77818.webp",
   "kategori": "Silverschampo",
   "platser": {
-   "Silverschampo": 6
+   "Silverschampo": 8
   }
  },
  "408693": {
@@ -707,16 +696,6 @@
   "kategori": "Plattång",
   "platser": {
    "Plattång": 5
-  }
- },
- "412199": {
-  "marke": "ghd",
-  "namn": "Chronos Hair Straightener Black",
-  "url": "https://www.baressoshop.se/elverktyg-klippmaskiner/elverktyg/plattang/ghd-chronos-hair-straightener-black",
-  "bild": "https://www.baressoshop.se/img/p/6/2/0/0/9/62009.webp",
-  "kategori": "Plattång",
-  "platser": {
-   "Plattång": 10
   }
  },
  "404347": {
@@ -767,6 +746,14 @@
   "kategori": "Plattång",
   "platser": {}
  },
+ "404651": {
+  "marke": "Babyliss",
+  "namn": "Plattång Steam Lustre ST595E",
+  "url": "https://www.baressoshop.se/elverktyg-klippmaskiner/elverktyg/plattang/babyliss-plattang-steam-lustre-st595e",
+  "bild": "https://www.baressoshop.se/img/p/4/7/9/5/6/47956.webp",
+  "kategori": "Plattång",
+  "platser": {}
+ },
  "401589": {
   "marke": "ghd",
   "namn": "Curve™ Soft Curl Tong 32mm",
@@ -774,27 +761,7 @@
   "bild": "https://www.baressoshop.se/img/p/4/2/1/6/9/42169.webp",
   "kategori": "Locktång",
   "platser": {
-   "Locktång": 5
-  }
- },
- "406477": {
-  "marke": "Cera",
-  "namn": "Curling Iron 32 mm",
-  "url": "https://www.baressoshop.se/elverktyg-klippmaskiner/elverktyg/locktang/cera-curling-iron-32-mm",
-  "bild": "https://www.baressoshop.se/img/p/5/0/7/6/1/50761.webp",
-  "kategori": "Locktång",
-  "platser": {
-   "Locktång": 8
-  }
- },
- "404623": {
-  "marke": "BaByliss",
-  "namn": "Locktång Flawless Curls Conical Wand C454E",
-  "url": "https://www.baressoshop.se/elverktyg-klippmaskiner/elverktyg/locktang/babyliss-locktang-flawless-curls-conical-wand-c454e",
-  "bild": "https://www.baressoshop.se/img/p/4/7/9/6/8/47968.webp",
-  "kategori": "Locktång",
-  "platser": {
-   "Locktång": 10
+   "Locktång": 7
   }
  },
  "404351": {
@@ -837,6 +804,22 @@
   "kategori": "Locktång",
   "platser": {}
  },
+ "404613": {
+  "marke": "Babyliss",
+  "namn": "Vågtång Easy Waves C260E",
+  "url": "https://www.baressoshop.se/elverktyg-klippmaskiner/elverktyg/locktang/babyliss-vagtang-easy-waves-c260e",
+  "bild": "https://www.baressoshop.se/img/p/4/7/8/9/0/47890.webp",
+  "kategori": "Locktång",
+  "platser": {}
+ },
+ "404614": {
+  "marke": "Babyliss",
+  "namn": "Locktång 19mm C319E",
+  "url": "https://www.baressoshop.se/elverktyg-klippmaskiner/elverktyg/locktang/babyliss-locktang-19mm-c319e",
+  "bild": "https://www.baressoshop.se/img/p/4/7/8/9/1/47891.webp",
+  "kategori": "Locktång",
+  "platser": {}
+ },
  "418906": {
   "marke": "ghd",
   "namn": "air® hair drying Kit",
@@ -844,7 +827,7 @@
   "bild": "https://www.baressoshop.se/img/p/8/0/5/0/7/80507.webp",
   "kategori": "Hårfön",
   "platser": {
-   "Hårfön": 7
+   "Hårfön": 5
   }
  },
  "401584": {
@@ -910,7 +893,17 @@
   "bild": "https://www.baressoshop.se/img/p/4/7/0/2/3/47023.webp",
   "kategori": "Värmeborste",
   "platser": {
-   "Värmeborste": 6
+   "Värmeborste": 5
+  }
+ },
+ "416866": {
+  "marke": "Amika",
+  "namn": "Bombshell Blowout Thermal Brush Rose Gold",
+  "url": "https://www.baressoshop.se/elverktyg-klippmaskiner/elverktyg/vaermeborste/amika-bombshell-blowout-thermal-brush-rose-gold",
+  "bild": "https://www.baressoshop.se/img/p/7/2/5/6/1/72561.webp",
+  "kategori": "Värmeborste",
+  "platser": {
+   "Värmeborste": 7
   }
  },
  "404638": {
@@ -926,14 +919,6 @@
   "namn": "Airstyler Pro",
   "url": "https://www.baressoshop.se/elverktyg-klippmaskiner/elverktyg/vaermeborste/moser-airstyler-pro-foenborste",
   "bild": "https://www.baressoshop.se/img/p/5/0/8/4/8/50848.webp",
-  "kategori": "Värmeborste",
-  "platser": {}
- },
- "416866": {
-  "marke": "Amika",
-  "namn": "Bombshell Blowout Thermal Brush Rose Gold",
-  "url": "https://www.baressoshop.se/elverktyg-klippmaskiner/elverktyg/vaermeborste/amika-bombshell-blowout-thermal-brush-rose-gold",
-  "bild": "https://www.baressoshop.se/img/p/7/2/5/6/1/72561.webp",
   "kategori": "Värmeborste",
   "platser": {}
  },
@@ -1021,16 +1006,6 @@
    "Parfym dam": 1
   }
  },
- "417447": {
-  "marke": "Ariana Grande",
-  "namn": "Ari Body Mist 236 ml",
-  "url": "https://www.baressoshop.se/parfym/koep-damparfym/bodymist/ariana-grande-ari-body-mist-236-ml",
-  "bild": "https://www.baressoshop.se/img/p/7/3/4/3/4/73434.webp",
-  "kategori": "Parfym dam",
-  "platser": {
-   "Parfym dam": 5
-  }
- },
  "408554": {
   "marke": "CAROLINA HERRERA",
   "namn": "Very Good Girl Eau De Parfum 50 ml",
@@ -1038,7 +1013,17 @@
   "bild": "https://www.baressoshop.se/img/p/5/3/8/8/3/53883.webp",
   "kategori": "Parfym dam",
   "platser": {
-   "Parfym dam": 6
+   "Parfym dam": 7
+  }
+ },
+ "417447": {
+  "marke": "Ariana Grande",
+  "namn": "Ari Body Mist 236 ml",
+  "url": "https://www.baressoshop.se/parfym/koep-damparfym/bodymist/ariana-grande-ari-body-mist-236-ml",
+  "bild": "https://www.baressoshop.se/img/p/7/3/4/3/4/73434.webp",
+  "kategori": "Parfym dam",
+  "platser": {
+   "Parfym dam": 14
   }
  },
  "384554": {
@@ -1103,16 +1088,6 @@
    "Parfym herr": 2
   }
  },
- "416055": {
-  "marke": "Viktor & Rolf",
-  "namn": "Spicebomb Extreme Edp 90 ml",
-  "url": "https://www.baressoshop.se/parfym/koep-herrparfym/parfym/viktor-rolf-spicebomb-extreme-edp-90ml",
-  "bild": "https://www.baressoshop.se/img/p/7/0/5/9/3/70593.webp",
-  "kategori": "Parfym herr",
-  "platser": {
-   "Parfym herr": 3
-  }
- },
  "414830": {
   "marke": "JEAN PAUL GAULTIER",
   "namn": "Le Male Elixir Parfum 125 ml",
@@ -1120,7 +1095,27 @@
   "bild": "https://www.baressoshop.se/img/p/6/8/3/9/9/68399.webp",
   "kategori": "Parfym herr",
   "platser": {
+   "Parfym herr": 3
+  }
+ },
+ "416055": {
+  "marke": "Viktor & Rolf",
+  "namn": "Spicebomb Extreme Edp 90 ml",
+  "url": "https://www.baressoshop.se/parfym/koep-herrparfym/parfym/viktor-rolf-spicebomb-extreme-edp-90ml",
+  "bild": "https://www.baressoshop.se/img/p/7/0/5/9/3/70593.webp",
+  "kategori": "Parfym herr",
+  "platser": {
    "Parfym herr": 4
+  }
+ },
+ "419376": {
+  "marke": "JEAN PAUL GAULTIER",
+  "namn": "Le Male By Jean Paul Gaultier Edt 40 ml",
+  "url": "https://www.baressoshop.se/parfym/koep-herrparfym/parfym/jean-paul-gaultier-le-male-by-jean-paul-gaultier-edt-40-ml",
+  "bild": "https://www.baressoshop.se/img/p/7/7/6/7/6/77676.webp",
+  "kategori": "Parfym herr",
+  "platser": {
+   "Parfym herr": 7
   }
  },
  "416464": {
@@ -1130,7 +1125,7 @@
   "bild": "https://www.baressoshop.se/img/p/7/1/7/6/4/71764.webp",
   "kategori": "Parfym herr",
   "platser": {
-   "Parfym herr": 7
+   "Parfym herr": 8
   }
  },
  "406473": {
@@ -1138,16 +1133,6 @@
   "namn": "Uomo Born In Roma edt 150 ml",
   "url": "https://www.baressoshop.se/parfym/koep-herrparfym/parfym/valentino-uomo-born-in-roma-edt-150-ml",
   "bild": "https://www.baressoshop.se/img/p/5/0/7/5/3/50753.webp",
-  "kategori": "Parfym herr",
-  "platser": {
-   "Parfym herr": 9
-  }
- },
- "419376": {
-  "marke": "JEAN PAUL GAULTIER",
-  "namn": "Le Male By Jean Paul Gaultier Edt 40 ml",
-  "url": "https://www.baressoshop.se/parfym/koep-herrparfym/parfym/jean-paul-gaultier-le-male-by-jean-paul-gaultier-edt-40-ml",
-  "bild": "https://www.baressoshop.se/img/p/7/7/6/7/6/77676.webp",
   "kategori": "Parfym herr",
   "platser": {
    "Parfym herr": 10
@@ -1171,6 +1156,16 @@
   "kategori": "Parfym unisex",
   "platser": {
    "Parfym unisex": 4
+  }
+ },
+ "387025": {
+  "marke": "Calvin Klein",
+  "namn": "CK One Deo Stick 75 ml",
+  "url": "https://www.baressoshop.se/parfym/koep-herrparfym/deodorant/calvin-klein-ck-one-deo-stick-75ml",
+  "bild": "https://www.baressoshop.se/img/p/3/5/6/7/2/35672.webp",
+  "kategori": "Parfym unisex",
+  "platser": {
+   "Parfym unisex": 8
   }
  }
 }
