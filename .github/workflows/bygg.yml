@@ -1,0 +1,37 @@
+name: Bygg redaktionens utkast
+on:
+  workflow_dispatch:
+  schedule: [{cron: "38 5,6,8 * * 0,3"}]
+permissions: {contents: write}
+concurrency: {group: gor, cancel-in-progress: false}
+jobs:
+  bygg:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: Finns det jobb
+        id: jobb
+        run: |
+          python hamta_jobb.py jobb
+          [ "$(cat manus.json)" = "[]" ] || echo "finns=ja" >> "$GITHUB_OUTPUT"
+      - name: Installera
+        if: steps.jobb.outputs.finns
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+          pip install -q playwright soundfile numpy pillow
+          playwright install --with-deps chromium
+      - name: Rendera
+        if: steps.jobb.outputs.finns
+        env: {BILDER: natet, ELEVENLABS_API_KEY: "${{ secrets.ELEVENLABS_API_KEY }}"}
+        run: python bygg3.py manus.json
+      - name: Lägg ut
+        if: steps.jobb.outputs.finns
+        run: |
+          git fetch -q --depth 1 origin gh-pages && git worktree add -q sida FETCH_HEAD
+          cp ut2/* sida/media/ && cd sida && git add media
+          git -c user.name=studio -c user.email=studio@users.noreply.github.com commit -qm "media"
+          for i in 1 2 3; do git push -q origin HEAD:gh-pages && break; git fetch -q --depth 1 origin gh-pages; git rebase -q FETCH_HEAD || exit 1; done
+          cd .. && python hamta_jobb.py klart

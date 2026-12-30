@@ -25,8 +25,10 @@ ag('Agent 8 Slutgranskaren', [{ nr: 1, godkand: true }, { nr: 2, godkand: true }
 const v = data['Välj ut och tidsätt'] = kor(R.URVAL); assert.deepStrictEqual(v.map(x => x.json.amne), ['Film', 'Bra', 'Story']);
 assert(v.every(x => x.json.status === 'utkast' && !x.json.media_url && !x.json.kontrollera.includes('BILDRÄTT') && x.json.kontrollera.includes('Redaktionen: Kunden')));
 assert.strictEqual(new Set(v.map(x => x.json.planerad_tid)).size, 3); assert(v[2].json.caption === ''); assert(v[1].json.produkt_url.endsWith(',https://www.baressoshop.se/har/schampo/torrschampo') && v[0].json.produkt_url === require('./produkter.json')['405518'].url);
-const best = kor(R.BESTALL)[0].json.body; const m = JSON.parse(best.inputs.manus); assert.strictEqual(m.length, 3); require('fs').writeFileSync('/tmp/redmanus.json', best.inputs.manus);
-data['Filer att vänta på'] = kor(R.LISTA); const kl = kor(R.KLARA, [200, 404, 200].map(statusCode => ({ json: { statusCode } }))); assert.strictEqual(kl.length, 2);
+data['Delar'] = kor(R.DELAR, [...v, { json: { status: 'väntar', manus: '{}' } }, { json: { status: 'utkast', manus: 'trasig' } }]); assert.strictEqual(data['Delar'].length, 3);
+data['Sortera'] = kor(R.SORTERA, [200, 404, 200].map(statusCode => ({ json: { statusCode } }))); const sv = kor(R.SVAR)[0].json; assert.strictEqual(sv.klara, 2); assert.strictEqual(sv.bygg.length, 1); assert(sv.bygg[0].sista.endsWith('-3.jpg') && sv.bygg[0].manus.bilder[0].produkter[0][1] === 'Amika');
+require('fs').writeFileSync('/tmp/redmanus.json', JSON.stringify(data['Delar'].map(x => ({ id: x.json.bildide, manus: x.json.manus }))));
+assert.strictEqual(kor(R.DELAR, [])[0].json.bildide, '-');
 assert(v[1].json.kontrollera.includes('Varför produkten: Skäl 416765'));
 ag('Agent 5 Skaparen', []); data['Agent 5 Skaparen'][0].json.content[0].text = 'nej'; assert.throws(() => kor(R.KONTROLL1));
 const f = R.flode(); const namn = new Set(f.nodes.map(n => n.name)); assert.strictEqual(namn.size, f.nodes.length); for (const [a, b] of Object.entries(f.connections)) { assert(namn.has(a)); b.main[0].forEach(x => assert(namn.has(x.node))) }

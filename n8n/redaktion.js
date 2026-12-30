@@ -121,12 +121,14 @@ return [...ord,...poster.filter(p=>p.format==='story')].map(p=>{const story=p.fo
  const manus={format:p.format,look:['block','ren','ljus'].includes(p.look)?p.look:'block',produktinlagg:ids.length>0,bildadresser:Object.fromEntries(ids.filter(x=>PRODUKTER[x].bild).map(x=>[x,PRODUKTER[x].bild])),[p.format==='reel'?'scener':'bilder']:del};
  return {json:{status:'utkast',planerad_tid:DateTime.fromFormat(tid,'yyyy-MM-dd HH:mm',{zone:'Europe/Stockholm'}).toUTC().toISO(),typ:{inlagg:'CAROUSEL',reel:'REELS',story:'STORIES'}[p.format],amne:p.amne,caption:story?'':p.caption,hashtags:story?'':(p.hashtags||''),bildide:id,
   kontrollera:p.budskap+' | Varför produkten: '+(las(svar('Agent 0 Produktchefen')).filter(x=>ids.includes(String(x.id))).map(x=>x.varfor).join(' ')||'råd utan produkt')+' | Redaktionen: '+String(p.diskussion||'').slice(0,300)+' | Fakta: '+p.fakta.join(', '),produkt_id:ids.join(','),produkt_url:[...ids.map(x=>PRODUKTER[x].url),...(p.lank==='produkt'?[]:['https://www.baressoshop.se/'+(p.lank==='startsida'?'':p.lank)])].join(','),
-  manus,filer:p.format==='reel'?[B+id+'.mp4']:d.map((_,i)=>B+id+'-'+(i+1)+'.jpg')}}}).filter(Boolean);`;
-const BESTALL = `const p=$('Välj ut och tidsätt').all().map(x=>x.json);
-return [{json:{body:{ref:'main',inputs:{manus:JSON.stringify(p.map(x=>({id:x.bildide,manus:x.manus})))}}}}];`;
-const LISTA = `return $('Välj ut och tidsätt').all().map(x=>({json:{bildide:x.json.bildide,media_url:x.json.filer.join(','),sista:x.json.filer.at(-1)}}));`;
-const KLARA = `// Bara inlägg vars sista fil verkligen finns på nätet släpps in till Tomas
-const l=$('Filer att vänta på').all().map(x=>x.json);return $input.all().map((x,i)=>({...l[i],kod:x.json.statusCode})).filter(x=>x.kod===200).map(json=>({json}));`;
+  manus:JSON.stringify(manus),filer:p.format==='reel'?[B+id+'.mp4']:d.map((_,i)=>B+id+'-'+(i+1)+'.jpg')}}}).filter(Boolean);`;
+// GitHub hämtar jobben själv, så ingen GitHub-nyckel behövs i n8n. Ett utkast når Tomas först när sista filen verkligen finns på nätet.
+const DELAR = `const B='https://samuelbaresso.github.io/baresso-instagram-studio/media/',ut=[];
+for(const r of $input.all().map(x=>x.json)){if(r.status!=='utkast'||!r.manus)continue;let m;try{m=JSON.parse(r.manus)}catch{continue}
+ const filer=m.format==='reel'?[B+r.bildide+'.mp4']:m.bilder.map((_,i)=>B+r.bildide+'-'+(i+1)+'.jpg');ut.push({json:{bildide:r.bildide,manus:m,media_url:filer.join(','),sista:filer.at(-1)}})}
+return ut.length?ut.slice(0,12):[{json:{bildide:'-',sista:'https://www.baressoshop.se/robots.txt'}}];`;
+const SORTERA = `const d=$('Delar').all().map(x=>x.json);return $input.all().map((x,i)=>{const klar=d[i].bildide!=='-'&&x.json.statusCode===200;return {json:{...d[i],klar,filter:klar?d[i].bildide:'-'}}});`;
+const SVAR = `const d=$('Sortera').all().map(x=>x.json);return [{json:{bygg:d.filter(x=>x.bildide!=='-'&&!x.klar).map(x=>({id:x.bildide,manus:x.manus,sista:x.sista})),klara:d.filter(x=>x.klar).length}}];`;
 
 function flode() {
   const T = v => ({ __rl: true, mode: 'name', value: v }), uid = () => require('crypto').randomUUID();
@@ -136,22 +138,27 @@ function flode() {
   const led = (...n) => n.slice(1).forEach((b, i) => { (con[n[i]] ??= { main: [[]] }).main[0].push({ node: b, type: 'main', index: 0 }) });
   const agent = a => ny(a[0], '@n8n/n8n-nodes-langchain.anthropic', 1, { modelId: { __rl: true, mode: 'id', value: a[1] }, messages: { values: [{ content: a[3 + 1] }] }, options: { system: REGLER + '\n\nDIN ROLL: ' + a[3], maxTokens: a[2] } }, { retryOnFail: true, maxTries: 3, waitBetweenTries: 5000 });
   const kod = (n, jsCode) => ny(n, 'code', 2, { jsCode });
-  const F = ['status', 'planerad_tid', 'typ', 'amne', 'caption', 'hashtags', 'bildide', 'kontrollera', 'produkt_url', 'produkt_id'];
+  const F = ['status', 'planerad_tid', 'typ', 'amne', 'caption', 'hashtags', 'bildide', 'kontrollera', 'produkt_url', 'produkt_id', 'manus'];
   led(ny('Kör nu', 'manualTrigger', 1, {}), ny('Söndag och onsdag 06.00', 'scheduleTrigger', 1.2, { rule: { interval: [{ field: 'weeks', triggerAtDay: [0, 3], triggerAtHour: 6 }] } }));
   con['Kör nu'].main[0] = [{ node: 'Tidigare inlägg', type: 'main', index: 0 }];
   led('Söndag och onsdag 06.00', ny('Tidigare inlägg', 'dataTable', 1.1, { operation: 'get', dataTableId: T('ba_inlagg'), returnAll: true }, { alwaysOutputData: true }),
     ny('Marknaden', 'httpRequest', 4.2, { url: 'https://samuelbaresso.github.io/baresso-instagram-studio/katalog/sortiment.json', options: { response: { response: { responseFormat: 'json' } } } }, { executeOnce: true, onError: 'continueRegularOutput' }),
     ny('Egna storsäljare', 'dataTable', 1.1, { operation: 'get', dataTableId: T('ba_saljare'), returnAll: true }, { executeOnce: true, alwaysOutputData: true, onError: 'continueRegularOutput' }), kod('Bygg underlag', UNDERLAG),
     ...AGENTER.slice(0, 7).map(agent), kod('Kontroll 1', KONTROLL1), agent(AGENTER[7]), agent(AGENTER[8]), kod('Kontroll 2', KONTROLL2), agent(AGENTER[9]), kod('Välj ut och tidsätt', URVAL),
-    ny('Spara utkast', 'dataTable', 1.1, { resource: 'row', operation: 'insert', dataTableId: T('ba_inlagg'), columns: { mappingMode: 'defineBelow', value: Object.fromEntries(F.map(f => [f, `={{ $json.${f} }}`])), matchingColumns: [], schema: F.map(s), attemptToConvertTypes: false, convertFieldsToString: false }, options: {} }),
-    kod('Samla manus', BESTALL),
-    ny('Beställ bygget', 'httpRequest', 4.2, { method: 'POST', url: 'https://api.github.com/repos/samuelbaresso/baresso-instagram-studio/actions/workflows/gor3.yml/dispatches', authentication: 'genericCredentialType', genericAuthType: 'httpBearerAuth', sendHeaders: true, headerParameters: { parameters: [{ name: 'Accept', value: 'application/vnd.github+json' }] }, sendBody: true, specifyBody: 'json', jsonBody: '={{ JSON.stringify($json.body) }}', options: {} }),
-    ny('Vänta på bygget', 'wait', 1.1, { amount: 25, unit: 'minutes' }, { webhookId: uid() }),
-    kod('Filer att vänta på', LISTA),
-    ny('Finns filen', 'httpRequest', 4.2, { method: 'HEAD', url: '={{ $json.sista }}', options: { response: { response: { fullResponse: true, neverError: true } } } }, { onError: 'continueRegularOutput' }),
-    kod('Bara färdiga', KLARA),
-    ny('Lägg hos Tomas', 'dataTable', 1.1, { resource: 'row', operation: 'update', dataTableId: T('ba_inlagg'), matchType: 'allConditions', filters: { conditions: [{ keyName: 'bildide', condition: 'eq', keyValue: '={{ $json.bildide }}' }, { keyName: 'status', condition: 'eq', keyValue: 'utkast' }] }, columns: { mappingMode: 'defineBelow', value: { media_url: '={{ $json.media_url }}', status: 'väntar' }, matchingColumns: [], schema: [s('media_url'), s('status')], attemptToConvertTypes: false, convertFieldsToString: false }, options: {} }));
+    ny('Spara utkast', 'dataTable', 1.1, { resource: 'row', operation: 'insert', dataTableId: T('ba_inlagg'), columns: { mappingMode: 'defineBelow', value: Object.fromEntries(F.map(f => [f, `={{ $json.${f} }}`])), matchingColumns: [], schema: F.map(s), attemptToConvertTypes: false, convertFieldsToString: false }, options: {} }));
   return { nodes, connections: con };
 }
-module.exports = { AGENTER, UNDERLAG, KONTROLL1, KONTROLL2, URVAL, BESTALL, LISTA, KLARA, flode };
-if (require.main === module) require('fs').writeFileSync(__dirname + '/redaktion.json', JSON.stringify(flode()));
+// Eget litet flöde: GitHub frågar efter jobb, och samma fråga flyttar färdiga utkast till Tomas
+function bygget() {
+  const uid = () => require('crypto').randomUUID(), T = { __rl: true, mode: 'name', value: 'ba_inlagg' }, s = id => ({ id, displayName: id, required: false, defaultMatch: false, display: true, type: 'string', canBeUsedToMatch: true, removed: false });
+  const n = (name, type, typeVersion, parameters, i, extra = {}) => ({ id: uid(), name, type: 'n8n-nodes-base.' + type, typeVersion, parameters, position: [i * 220, 0], ...extra });
+  const nodes = [n('Finns det jobb', 'webhook', 2, { path: 'baresso-bygg', responseMode: 'responseNode', options: {} }, 0, { webhookId: uid() }),
+    n('Alla rader', 'dataTable', 1.1, { operation: 'get', dataTableId: T, returnAll: true }, 1, { alwaysOutputData: true }), n('Delar', 'code', 2, { jsCode: DELAR }, 2),
+    n('Finns filen', 'httpRequest', 4.2, { method: 'HEAD', url: '={{ $json.sista }}', options: { response: { response: { fullResponse: true, neverError: true } } } }, 3, { onError: 'continueRegularOutput' }),
+    n('Sortera', 'code', 2, { jsCode: SORTERA }, 4),
+    n('Lägg hos Tomas', 'dataTable', 1.1, { resource: 'row', operation: 'update', dataTableId: T, matchType: 'allConditions', filters: { conditions: [{ keyName: 'bildide', condition: 'eq', keyValue: '={{ $json.filter }}' }, { keyName: 'status', condition: 'eq', keyValue: 'utkast' }] }, columns: { mappingMode: 'defineBelow', value: { media_url: '={{ $json.media_url }}', status: 'väntar' }, matchingColumns: [], schema: [s('media_url'), s('status')], attemptToConvertTypes: false, convertFieldsToString: false }, options: {} }, 5, { alwaysOutputData: true }),
+    n('Svar', 'code', 2, { jsCode: SVAR }, 6, { executeOnce: true }), n('Svara', 'respondToWebhook', 1.4, { respondWith: 'json', responseBody: '={{ JSON.stringify($json) }}', options: {} }, 7)];
+  return { nodes, connections: Object.fromEntries(nodes.slice(0, -1).map((x, i) => [x.name, { main: [[{ node: nodes[i + 1].name, type: 'main', index: 0 }]] }])) };
+}
+module.exports = { AGENTER, UNDERLAG, KONTROLL1, KONTROLL2, URVAL, DELAR, SORTERA, SVAR, flode, bygget };
+if (require.main === module) require('fs').writeFileSync(__dirname + '/redaktion.json', JSON.stringify(flode())), require('fs').writeFileSync(__dirname + '/bygget.json', JSON.stringify(bygget()));
