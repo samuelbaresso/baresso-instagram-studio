@@ -5,8 +5,15 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
+      - uses: actions/checkout@v4
       - run: |
-          curl -s https://www.prisjakt.nu/robots.txt | head -60
-          for u in c/haroljor c/harvard c/plattanger c/parfym c/hartorkar c/locktanger c/schampo c/balsam; do
-            curl -s -o /tmp/x -w "$u %{http_code} %{size_download} %{url_effective}\n" -A "Mozilla/5.0 (Baresso sortiment)" "https://www.prisjakt.nu/$u"; grep -o '<title>[^<]*' /tmp/x | head -1; grep -oE '/produkt\.php\?p=[0-9]+' /tmp/x | sort -u | wc -l
-          done
+          pip install -q pillow
+          python - <<'P'
+          import re, sortiment as s
+          print(re.findall(r'(?im)^(?:dis)?allow:.*', s.hamta('https://www.nordicfeel.com/robots.txt').decode())[:40])
+          for k in ('harvard/treatment/harolja', 'harvard/styling/varmeskydd', 'bastsaljare/topp-100-parfym', 'harvard/schampo-balsam/torrschampo', 'harvard'):
+              h = s.hamta('https://www.nordicfeel.com/se/' + k).decode('utf8', 'replace'); t = s.topplista(h)
+              print(k, len(h), len(t), t[:4], sorted(set(re.findall(r'(?:sort|order)[A-Za-z]*["\']?[:=]["\']?([a-zA-Z_-]{3,30})', h)))[:15])
+          h = s.hamta('https://www.nordicfeel.com/se/harvard').decode()
+          print(sorted(set(re.findall(r'/se/(harvard/[a-z/-]+)', h))))
+          P
