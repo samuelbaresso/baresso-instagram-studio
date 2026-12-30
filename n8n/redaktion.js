@@ -34,7 +34,7 @@ BÄST RESULTAT HITTILLS:
 \${resultat}\`;
 // Väntar redan tolv på Tomas behövs inga fler. Gäller bara den schemalagda körningen.
 if(vantar>=12&&(()=>{try{return $('Söndag och onsdag 06.00').isExecuted}catch{return false}})())return [];
-return [{json:{underlag,laget,produkter:PRODUKTER,egnaSiffror:egen.length>0,vantar,tider:lediga(TIDER,6),storytider:lediga(STORY,5)}}];`;
+return [{json:{underlag,laget,produkter:PRODUKTER,egnaSiffror:egen.length>0,vantar,tider:lediga(TIDER,8),storytider:lediga(STORY,4)}}];`;
 
 const REGLER = `Baresso (@baressoshop.se) är en svensk webbshop för hårvård och skönhet med egna salonger. Skriv svenska.
 ÄGARENS ORD, som går före allt annat:
@@ -67,13 +67,17 @@ const AGENTER = [
   "={{ $('Bygg underlag').first().json.underlag }}\n\nIDÉER:\n{{ $('Agent 1 Strategen').first().json.content.map(c=>c.text||'').join('') }}"],
  ['Agent 4 Bildchefen', 'claude-sonnet-5-6', 9000, 'Du är bildchef. Se till att flödet blir varierat bredvid de senaste inläggen: blanda färgstarka grafiska inlägg med foton. Säg emot kunden och frisören när bilden kräver det. För varje idé som bör leva: vilka typer, toner och klipp, och varför det inte liknar något tidigare. Klipp ska visa det rösten säger. Välj hellre händer, hår och verktyg i närbild än poserande ansikten, eftersom poserande ansikten lätt ser AI-gjorda ut.',
   "={{ $('Bygg underlag').first().json.underlag }}\n\nIDÉER:\n{{ $('Agent 1 Strategen').first().json.content.map(c=>c.text||'').join('') }}\n\nKUNDEN:\n{{ $('Agent 2 Kunden').first().json.content.map(c=>c.text||'').join('') }}\n\nFRISÖREN:\n{{ $('Agent 3 Frisören').first().json.content.map(c=>c.text||'').join('') }}"],
- ['Agent 5 Skaparen', 'claude-opus-5-6', 24000, 'Du är skaparen. Väg samman diskussionen och skriv 7 färdiga utkast: 2 inlagg, 2 reel, 3 story. Ta bara med det som håller för kritiken. Säger kunden nej ska idén bort eller göras om på riktigt. Bland inlagg och story ska minst en vara rosa eller cerise och minst ett inlagg bygga på foto. ' + FORMAT,
+ ['Agent 5 Skaparen', 'claude-opus-5-6', 24000, 'Du är skaparen. Väg samman diskussionen och skriv 10 färdiga utkast: 4 inlagg, 3 reel, 3 story. Varje bild ska gå att förstå för sig, så skriv ut vad rådet gäller ("Balsam i topparna", inte "Ta i topparna"). En story ska ha ett tydligt budskap, aldrig bara en lös fråga över en produkt. Ta bara med det som håller för kritiken. Säger kunden nej ska idén bort eller göras om på riktigt. Bland inlagg och story ska minst en vara rosa eller cerise och minst ett inlagg bygga på foto. ' + FORMAT,
   "={{ $('Bygg underlag').first().json.underlag }}\n\nPRODUKTCHEFENS VAL (bara dessa produkter får användas):\n{{ $('Agent 0 Produktchefen').first().json.content.map(c=>c.text||'').join('') }}\n\nSTRATEGEN:\n{{ $('Agent 1 Strategen').first().json.content.map(c=>c.text||'').join('') }}\n\nKUNDEN:\n{{ $('Agent 2 Kunden').first().json.content.map(c=>c.text||'').join('') }}\n\nFRISÖREN:\n{{ $('Agent 3 Frisören').first().json.content.map(c=>c.text||'').join('') }}\n\nBILDCHEFEN:\n{{ $('Agent 4 Bildchefen').first().json.content.map(c=>c.text||'').join('') }}"],
  ['Agent 6 Granskaren', 'claude-sonnet-5-6', 9000, 'Du är granskaren. Du ser bara underlaget och utkasten, inte resonemanget. Leta efter fel, inte efter beröm. Underkänn om: ett påstående saknar stöd i angivna fakta, budskapet är oklart eller konstigt, produkten inte passar rådet, det liknar ett tidigare inlägg, svenskan är stel eller låter som reklam (läs högt), klippet inte visar det som sägs, eller första bilden inte ger skäl att stanna. Svara bara med JSON: [{"nr":1,"godkand":true,"fel":["vad och hur det rättas"]}]',
   "={{ $('Bygg underlag').first().json.underlag }}\n\nUTKAST:\n{{ JSON.stringify($json.poster) }}\n\nTEKNISKA FEL SOM REDAN HITTATS:\n{{ JSON.stringify($json.fel) }}"],
  ['Agent 7 Skaparen rättar', 'claude-opus-5-6', 24000, 'Du är skaparen. Granskaren har hittat fel. Rätta varje fel på riktigt, eller stryk inlägget om det inte går att rädda. Ändra inget som är godkänt. Lämna tillbaka hela listan. ' + FORMAT,
   "={{ $('Bygg underlag').first().json.underlag }}\n\nUTKAST:\n{{ JSON.stringify($('Kontroll 1').first().json.poster) }}\n\nTEKNISKA FEL:\n{{ JSON.stringify($('Kontroll 1').first().json.fel) }}\n\nGRANSKAREN:\n{{ $('Agent 6 Granskaren').first().json.content.map(c=>c.text||'').join('') }}"],
- ['Agent 8 Slutgranskaren', 'claude-sonnet-5-6', 9000, 'Du är Baressos slutgranskare, den sista innan ägaren ser något. Har du minsta tvivel om att ett påstående är sant, att budskapet är begripligt eller att ägaren skulle skämmas för inlägget så underkänner du det. Hellre fem bra än sju halvbra. Svara bara med JSON: [{"nr":1,"godkand":true,"skal":"kort"}]',
+ ['Agent 8 Slutgranskaren', 'claude-sonnet-5-6', 9000, 'Du är Baressos slutgranskare, den sista innan ägaren ser något. Har du minsta tvivel om att ett påstående är sant, att budskapet är begripligt eller att ägaren skulle skämmas för inlägget så underkänner du det. Hellre sex bra än tio halvbra. Skriv i skal exakt vad som ska ändras för att det ska bli godkänt, eller "stryk" om idén inte går att rädda. Svara bara med JSON: [{"nr":1,"godkand":true,"skal":"kort"}]',
+  "={{ $('Bygg underlag').first().json.underlag }}\n\nUTKAST:\n{{ JSON.stringify($json.poster) }}"],
+ ['Agent 9 Sista rättningen', 'claude-opus-5-6', 24000, 'Du är skaparen. Slutgranskaren har underkänt de här utkasten och skrivit vad som ska ändras. Gör exakt de ändringarna på riktigt. Stryk utkast där skälet säger stryk. Behåll nr. Är listan tom svarar du []. ' + FORMAT,
+  "={{ $('Bygg underlag').first().json.underlag }}\n\nPRODUKTCHEFENS VAL (bara dessa produkter får användas):\n{{ $('Agent 0 Produktchefen').first().json.content.map(c=>c.text||'').join('') }}\n\nUNDERKÄNDA UTKAST MED SKÄL:\n{{ JSON.stringify($json.underkanda) }}"],
+ ['Agent 10 Granskar igen', 'claude-sonnet-5-6', 9000, 'Du är Baressos slutgranskare. Utkasten har rättats efter din kritik. Godkänn bara det som nu är sant, begripligt på en sekund och värt att visa ägaren. Är listan tom svarar du []. Svara bara med JSON: [{"nr":1,"godkand":true,"skal":"kort"}]',
   "={{ $('Bygg underlag').first().json.underlag }}\n\nUTKAST:\n{{ JSON.stringify($json.poster) }}"],
 ];
 
@@ -112,8 +116,12 @@ const KONTROLL2 = REGELKOD + `const alla=las(svar('Agent 7 Skaparen rättar')).m
 const poster=alla.filter(p=>!granska(p).length);
 if(!poster.length)throw new Error('Inget utkast höll. '+JSON.stringify(alla.map(granska)).slice(0,600));
 return [{json:{poster,strukna:alla.filter(p=>granska(p).length).map(p=>p.amne+': '+granska(p).join(', '))}}];`;
+const DOM = REGELKOD + `const d=new Map(las(svar('Agent 8 Slutgranskaren')).map(x=>[x.nr,x])),poster=$('Kontroll 2').first().json.poster;
+return [{json:{underkanda:poster.filter(p=>d.get(p.nr)?.godkand!==true).map(p=>({...p,skal:d.get(p.nr)?.skal||'saknar bedömning'}))}}];`;
+const KONTROLL3 = REGELKOD + `const alla=las(svar('Agent 9 Sista rättningen'));return [{json:{poster:alla.filter(p=>!granska(p).length),strukna:alla.filter(p=>granska(p).length).map(p=>p.amne+': '+granska(p).join(', '))}}];`;
 const URVAL = REGELKOD + `const u=$('Bygg underlag').first().json,ja=new Set(las(svar('Agent 8 Slutgranskaren')).filter(x=>x.godkand===true).map(x=>x.nr));
-const poster=$('Kontroll 2').first().json.poster.filter(p=>ja.has(p.nr));const T=[...u.tider],S=[...u.storytider],stamp=DateTime.now().toFormat('yyMMdd-HHmm');
+const ja2=new Set(las(svar('Agent 10 Granskar igen')).filter(x=>x.godkand===true).map(x=>x.nr));
+const poster=[...$('Kontroll 2').first().json.poster.filter(p=>ja.has(p.nr)),...$('Kontroll 3').first().json.poster.filter(p=>ja2.has(p.nr)&&!ja.has(p.nr))].filter((p,i,a)=>a.findIndex(q=>q.nr===p.nr)===i);const T=[...u.tider],S=[...u.storytider],stamp=DateTime.now().toFormat('yyMMdd-HHmm');
 // Blanda formaten så att två Reels eller två likadana inte hamnar efter varandra
 const inl=poster.filter(p=>p.format==='inlagg'),re=poster.filter(p=>p.format==='reel'),ord=[];while(inl.length||re.length){if(re.length)ord.push(re.shift());if(inl.length)ord.push(inl.shift())}
 return [...ord,...poster.filter(p=>p.format==='story')].map(p=>{const story=p.format==='story',tid=(story?S:T).shift();if(!tid)return null;
@@ -146,7 +154,7 @@ function flode() {
   led('Söndag och onsdag 06.00', ny('Tidigare inlägg', 'dataTable', 1.1, { operation: 'get', dataTableId: T('ba_inlagg'), returnAll: true }, { alwaysOutputData: true }),
     ny('Marknaden', 'httpRequest', 4.2, { url: 'https://samuelbaresso.github.io/baresso-instagram-studio/katalog/sortiment.json', options: { response: { response: { responseFormat: 'json' } } } }, { executeOnce: true, onError: 'continueRegularOutput' }),
     ny('Egna storsäljare', 'dataTable', 1.1, { operation: 'get', dataTableId: T('ba_saljare'), returnAll: true }, { executeOnce: true, alwaysOutputData: true, onError: 'continueRegularOutput' }), kod('Bygg underlag', UNDERLAG),
-    ...AGENTER.slice(0, 7).map(agent), kod('Kontroll 1', KONTROLL1), agent(AGENTER[7]), agent(AGENTER[8]), kod('Kontroll 2', KONTROLL2), agent(AGENTER[9]), kod('Välj ut och tidsätt', URVAL),
+    ...AGENTER.slice(0, 7).map(agent), kod('Kontroll 1', KONTROLL1), agent(AGENTER[7]), agent(AGENTER[8]), kod('Kontroll 2', KONTROLL2), agent(AGENTER[9]), kod('Underkända', DOM), agent(AGENTER[10]), kod('Kontroll 3', KONTROLL3), agent(AGENTER[11]), kod('Välj ut och tidsätt', URVAL),
     ny('Spara utkast', 'dataTable', 1.1, { resource: 'row', operation: 'insert', dataTableId: T('ba_inlagg'), columns: { mappingMode: 'defineBelow', value: Object.fromEntries(F.map(f => [f, `={{ $json.${f} }}`])), matchingColumns: [], schema: F.map(s), attemptToConvertTypes: false, convertFieldsToString: false }, options: {} }));
   return { nodes, connections: con };
 }
@@ -162,5 +170,5 @@ function bygget() {
     n('Svar', 'code', 2, { jsCode: SVAR }, 6, { executeOnce: true }), n('Svara', 'respondToWebhook', 1.4, { respondWith: 'json', responseBody: '={{ JSON.stringify($json) }}', options: {} }, 7)];
   return { nodes, connections: Object.fromEntries(nodes.slice(0, -1).map((x, i) => [x.name, { main: [[{ node: nodes[i + 1].name, type: 'main', index: 0 }]] }])) };
 }
-module.exports = { AGENTER, UNDERLAG, KONTROLL1, KONTROLL2, URVAL, DELAR, SORTERA, SVAR, flode, bygget };
+module.exports = { AGENTER, UNDERLAG, KONTROLL1, KONTROLL2, DOM, KONTROLL3, URVAL, DELAR, SORTERA, SVAR, flode, bygget };
 if (require.main === module) require('fs').writeFileSync(__dirname + '/redaktion.json', JSON.stringify(flode())), require('fs').writeFileSync(__dirname + '/bygget.json', JSON.stringify(bygget()));
