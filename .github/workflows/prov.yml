@@ -1,0 +1,12 @@
+name: Prov
+on: workflow_dispatch
+jobs:
+  prov:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: |
+          curl -s https://www.prisjakt.nu/robots.txt | head -60
+          for u in c/haroljor c/harvard c/plattanger c/parfym c/hartorkar c/locktanger c/schampo c/balsam; do
+            curl -s -o /tmp/x -w "$u %{http_code} %{size_download} %{url_effective}\n" -A "Mozilla/5.0 (Baresso sortiment)" "https://www.prisjakt.nu/$u"; grep -o '<title>[^<]*' /tmp/x | head -1; grep -oE '/produkt\.php\?p=[0-9]+' /tmp/x | sort -u | wc -l
+          done
