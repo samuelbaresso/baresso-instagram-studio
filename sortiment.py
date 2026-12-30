@@ -1,5 +1,5 @@
-"""Vilka av marknadens storsäljare finns hos Baresso, i lager, just nu? Underlag till agenten Produktchefen.
-python3 sortiment.py ut.json   Marknaden: NordicFeels öppna topp 100 hårvård. Sortiment, lager och bild: Baressos egna sidor.
+"""Vilka av marknadens storsäljare säljs hos Baresso? Lagret kollas inte här (Tomas 2026-12-30). Underlag till agenten Produktchefen.
+python3 sortiment.py ut.json   Marknaden: NordicFeels öppna topp 100 hårvård. Sortiment och bild: Baressos egna sidor.
 Egna försäljningssiffror hör aldrig hemma här, filen är öppen. De ligger i n8n."""
 import html, json, re, sys, time, unicodedata, urllib.parse
 from produktfil import hamta, produkt
@@ -67,8 +67,7 @@ if __name__ == '__main__':
             for i, url, _ in kand[:4]:
                 if i in ut: tog = True; break
                 p = produkt(hamta(url).decode('utf8', 'replace')); time.sleep(.7)
-                e = (p or {}).get('offers') or {}; e = e[0] if isinstance(e, list) else e
-                if not p or not re.search('InStock$', str(e.get('availability'))): varfor = 'slut'; continue
+                if not p: continue
                 b = bild(p)
                 if not b: varfor = 'bild saknas'; continue
                 titel = re.sub(r'\s+', ' ', html.unescape(p['name'])).strip()
@@ -76,7 +75,7 @@ if __name__ == '__main__':
                 ut[i] = dict(marke=marke, namn=re.split(r'\s[|–-]\s', n)[0][:60], url=url, bild=b, marknad=plats); tog = True; break
             if not tog: saknas.append(f'{varfor}: {plats} {marke} {namn[:50]}')
         except Exception as x: print('fel', plats, marke, repr(x)[:150])
-    print(len(ut), 'av marknadens topp finns i lager'); [print(' ', v['marknad'], v['marke'], v['namn'], k) for k, v in ut.items()]
-    print('saknas eller slut:', *saknas, sep='\n  ')
+    print(len(ut), 'av marknadens topp finns i sortimentet'); [print(' ', v['marknad'], v['marke'], v['namn'], k) for k, v in ut.items()]
+    print('hittades inte:', *saknas, sep='\n  ')
     assert len(ut) >= 8, 'för få träffar, gamla filen behålls'
     json.dump(ut, open(sys.argv[1], 'w'), ensure_ascii=False, indent=1)
