@@ -111,11 +111,11 @@
   "bild": "https://www.baressoshop.se/img/p/6/9/9/4/2/69942.webp",
   "marknad": 27
  },
- "392414": {
+ "419733": {
   "marke": "Maria Nila",
-  "namn": "Head & Heal Duo 1000 ml",
-  "url": "https://www.baressoshop.se/har/schampo-och-balsam/maria-nila-head-heal-duo-1000ml",
-  "bild": "https://www.baressoshop.se/img/p/6/0/6/0/9/60609.webp",
+  "namn": "Beauty Bag Head & Hair Heal Schampo & Balsam Kit",
+  "url": "https://www.baressoshop.se/fynda/maria-nila-beauty-bag-head-hair-heal-schampo-balsam-kit",
+  "bild": "https://www.baressoshop.se/img/p/7/8/2/5/8/78258.webp",
   "marknad": 30
  },
  "401859": {
@@ -195,11 +195,11 @@
   "bild": "https://www.baressoshop.se/img/p/7/0/0/7/4/70074.webp",
   "marknad": 59
  },
- "378542": {
+ "418929": {
   "marke": "Fudge",
-  "namn": "Matte Hed 85 g",
-  "url": "https://www.baressoshop.se/har/styling/vax-stylingskraem/fudge-matte-hed-85g",
-  "bild": "https://www.baressoshop.se/img/p/4/9/7/5/7/49757.webp",
+  "namn": "Matte Hed Texture Paste 75 g",
+  "url": "https://www.baressoshop.se/har/styling/vax-stylingskraem/fudge-matte-hed-texture-paste-75g",
+  "bild": "https://www.baressoshop.se/img/p/7/6/5/1/6/76516.webp",
   "marknad": 60
  },
  "403625": {
@@ -327,5 +327,12 @@
   "url": "https://www.baressoshop.se/har/schampo/fint-volym/redken-volume-injection-shampoo-300ml",
   "bild": "https://www.baressoshop.se/img/p/4/9/3/8/5/49385.webp",
   "marknad": 96
+ },
+ "404655": {
+  "marke": "BaByliss",
+  "namn": "Vågtång Deep Waver W2447E",
+  "url": "https://www.baressoshop.se/elverktyg-klippmaskiner/elverktyg/locktang/babyliss-vagtang-deep-waver-w2447e",
+  "bild": "https://www.baressoshop.se/img/p/4/7/9/6/4/47964.webp",
+  "marknad": 97
  }
 }
