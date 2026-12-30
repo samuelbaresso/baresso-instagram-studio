@@ -32,6 +32,8 @@ SENASTE OCH KOMMANDE INLÄGG:
 \${historik||'Inga.'}
 BÄST RESULTAT HITTILLS:
 \${resultat}\`;
+// Väntar redan tolv på Tomas behövs inga fler. Gäller bara den schemalagda körningen.
+if(vantar>=12&&(()=>{try{return $('Söndag och onsdag 06.00').isExecuted}catch{return false}})())return [];
 return [{json:{underlag,laget,produkter:PRODUKTER,egnaSiffror:egen.length>0,vantar,tider:lediga(TIDER,6),storytider:lediga(STORY,5)}}];`;
 
 const REGLER = `Baresso (@baressoshop.se) är en svensk webbshop för hårvård och skönhet med egna salonger. Skriv svenska.
