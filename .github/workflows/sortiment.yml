@@ -1,0 +1,21 @@
+name: Sortiment
+on:
+  workflow_dispatch:
+  schedule: [{cron: "41 1 * * 0,3"}]
+permissions: {contents: write}
+concurrency: {group: sortiment, cancel-in-progress: false}
+jobs:
+  lista:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          pip install -q pillow
+          mkdir -p /tmp/k && python -u sortiment.py /tmp/k/sortiment.json
+          git fetch -q --depth 1 origin gh-pages && git worktree add -q sida FETCH_HEAD
+          mkdir -p sida/katalog && cp /tmp/k/sortiment.json sida/katalog/
+          cd sida && git add katalog
+          git diff --cached --quiet && exit 0
+          git -c user.name=studio -c user.email=studio@users.noreply.github.com commit -qm "sortiment"
+          git push -q origin HEAD:gh-pages
