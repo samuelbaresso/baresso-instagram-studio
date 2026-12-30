@@ -1,0 +1,18 @@
+name: Prov
+on: workflow_dispatch
+jobs:
+  prov:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          pip install -q pillow
+          python - <<'P'
+          import re, sortiment as s
+          h = s.hamta(s.SHOP).decode('utf8','replace')
+          l = sorted(set(re.findall(r'href="https://www\.baressoshop\.se/([a-z0-9/_-]+)"', h)))
+          print('LANKAR', [x for x in l if re.search('parfym|doft|verktyg|tang|fon|lock|platt|maskin|trimm|borst', x) and x.count('/') < 4][:90])
+          for q in ('ghd platinum', 'ghd chronos', 'plattång', 'hårfön', 'locktång', 'Armani Stronger With You Intensely', 'Jean Paul Gaultier Le Male Elixir', 'Valentino Born in Roma', 'Viktor Rolf Spicebomb Extreme', 'Paco Rabanne', 'Versace Eros'):
+              print('SOK', q, [(i, re.sub(r'\s+',' ',t)[:70]) for i, u, t in s.sok(q)[:4]])
+          P
