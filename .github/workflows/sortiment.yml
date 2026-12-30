@@ -7,7 +7,7 @@ concurrency: {group: sortiment, cancel-in-progress: false}
 jobs:
   lista:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - run: |
