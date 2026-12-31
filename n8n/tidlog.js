@@ -1,5 +1,5 @@
 // Tillägg till Tidlogs flöde "1 Innehållsplan": analytiker först och poängkrav sist. De sex agenternas egna instruktioner rörs inte.
-const { REELS, RAKNA, ANALYTIKER, POANG_TEXT, POANG } = require('./siffror.js');
+const { REELS, RAKNA, ANALYTIKER, POANG_TEXT, POANG, KRAV_TEXT } = require('./siffror.js');
 const TEXTER = {
   REELS, RAKNA: RAKNA('Hämta Instagram-historik'),
   ANALYTIKER: 'Du ingår i redaktionen för Tidlogs Instagram. Tidlog är ett svenskt system för schema, tidrapportering, personalliggare och lön, riktat till ägare och chefer på restauranger och caféer. ' + ANALYTIKER,
@@ -7,6 +7,7 @@ const TEXTER = {
 ${POANG_TEXT}
 Räkna av på tydlighet om fotot inte passar ämnet, till exempel alkohol som hälls upp i ett inlägg om personalsamtal. Räkna av på nytta om en van chef redan vet det. Räkna av på variation om fotona visar samma sak som i de senaste inläggen.
 nr är inläggets plats i listan, det första är 1. Bedöm alla. Svara bara med JSON: [{"nr":1,"poang":{"oppning":2,"tydlighet":2,"nytta":1,"sanning":2,"variation":2},"skal":"kort"}]`,
+  BEDOMNING: KRAV_TEXT.replace(/[{}]/g, ''),
   KRAV: '\n' + POANG + `{const pt=$('Agent 7 Poängsättaren').first().json.content.map(c=>c.text||'').join(''),a=pt.indexOf('['),b=pt.lastIndexOf(']');if(a<0||b<a)throw new Error('Poängsättaren svarade inte med en lista');
 const m=new Map(JSON.parse(pt.slice(a,b+1)).map(x=>[Number(x.nr),x])),kvar=lista.filter((p,i)=>haller(m.get(i+1))),bort=lista.map((p,i)=>[p,m.get(i+1)]).filter(([,x])=>!haller(x)).map(([p,x])=>p.amne+' ('+poang(x)+' av 10): '+(x?.skal||'saknar bedömning'));
 if(bort.length)console.log('Under poängkravet: '+bort.join('; '));if(!kvar.length)throw new Error('Inget inlägg nådde 8 av 10: '+bort.join('; '));lista.splice(0,lista.length,...kvar)}`,
@@ -24,6 +25,7 @@ function lappa(gammalt, T = TEXTER) {
   agent('Agent 1 Idégivare', 'Agent A Analytikern', 0, 220, T.ANALYTIKER, "={{ $('Räkna siffror').first().json.siffror }}\n\nDE SENASTE INLÄGGENS STIL:\n{{ JSON.stringify($('Bygg underlag').first().json.senast) }}", 4000);
   agent('Agent 6 Tidlog-experten', 'Agent 7 Poängsättaren', 0, 220, T.POANGSATTARE, "={{ $('Bygg underlag').first().json.underlag }}\n\nINLÄGGEN ATT POÄNGSÄTTA:\n{{ $json.content.map(c=>c.text||'').join('') }}", 4000);
   for (const n of ['Agent 1 Idégivare', 'Agent 3 Tillväxtstrategen', 'Agent 5 Chefredaktören']) { const v = N(n).parameters.messages.values[0]; v.content += "\n\nANALYTIKERN (läs siffrorna, bygg på det som fungerat och ta med veckans test):\n{{ $('Agent A Analytikern').first().json.content.map(c=>c.text||'').join('') }}" }
+  N('Agent 5 Chefredaktören').parameters.messages.values[0].content += '\n\n' + T.BEDOMNING;
   const t = N('Tolka och kontrollera').parameters; t.jsCode = byt(byt(t.jsCode, '($json.content||[])', "($('Agent 6 Tidlog-experten').first().json.content||[])"), "throw new Error('Tom innehållsplan');", "throw new Error('Tom innehållsplan');" + T.KRAV);
   k('Hämta Instagram-historik', 'Reels att mäta'); k('Reels att mäta', 'Reels tittartid'); k('Reels tittartid', 'Räkna siffror'); k('Räkna siffror', 'Tidigare inlägg');
   k('Bygg underlag', 'Agent A Analytikern'); k('Agent A Analytikern', 'Agent 1 Idégivare'); k('Agent 6 Tidlog-experten', 'Agent 7 Poängsättaren'); k('Agent 7 Poängsättaren', 'Tolka och kontrollera');

@@ -11,4 +11,5 @@ const kod = j.nodes.find(n => n.name === 'Tolka och kontrollera').parameters.jsC
 const P = (...x) => Object.fromEntries(['oppning', 'tydlighet', 'nytta', 'sanning', 'variation'].map((k, i) => [k, x[i]]));
 const kor = p => new Function('$', '$json', 'console', kod)(n => svar(n.startsWith('Agent 6') ? JSON.stringify({ inlagg: [{ amne: 'A' }, { amne: 'B' }, { amne: 'C' }] }) : 'Här: ' + JSON.stringify(p)), { content: [{ text: 'fel nod' }] }, { log() { } }).map(x => x.amne).join('');
 assert.strictEqual(kor([{ nr: 1, poang: P(2, 2, 1, 2, 1) }, { nr: 2, poang: P(1, 1, 1, 2, 2) }, { nr: 3, poang: P(2, 2, 2, 0, 2) }]), 'A'); assert.throws(() => kor([]), /nådde 8/); assert.strictEqual(kor([{ nr: '2', poang: P(2, 2, 2, 2, 2) }]), 'B');
+assert(j.nodes.find(n => n.name === 'Agent 5 Chefredaktören').parameters.messages.values[0].content.includes('minst 8 av 10'));
 console.log('Tidlogs tillägg ok');

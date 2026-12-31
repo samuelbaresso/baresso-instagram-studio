@@ -34,4 +34,6 @@ sanning: har allt stöd i underlaget, utan att lova för mycket?
 variation: skiljer det sig från de senaste inläggen i ämne, bild och upplägg, och från de andra i samma omgång?`;
 const POANG = `const DELAR=${JSON.stringify(DELPOANG)};const poang=x=>{const v=DELAR.map(k=>Number(x?.poang?.[k]));return v.some(y=>![0,1,2].includes(y))?null:v.reduce((a,b)=>a+b,0)};const haller=x=>{const p=poang(x);return p!==null&&p>=8&&Number(x.poang.sanning)>0&&Number(x.poang.tydlighet)>0};
 `;
-module.exports = { MEDIA, REELS, RAKNA, ANALYTIKER, POANG_TEXT, POANG, DELPOANG };
+// Skribenterna ska veta vad de bedöms på innan de skriver
+const KRAV_TEXT = 'SÅ BEDÖMS VARJE INLÄGG EFTERÅT. Summan måste bli minst 8 av 10, annars stoppas det:\n' + POANG_TEXT.split('\n').slice(1).join('\n') + '\nVanligaste felen: fotot eller klippet visar något annat än det texten handlar om, samma bild har använts nyligen, och rådet är självklart för målgruppen.';
+module.exports = { KRAV_TEXT, MEDIA, REELS, RAKNA, ANALYTIKER, POANG_TEXT, POANG, DELPOANG };
