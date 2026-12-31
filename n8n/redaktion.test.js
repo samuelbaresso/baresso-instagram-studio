@@ -1,11 +1,18 @@
 // Prov av redaktionens kod med påhittade agentsvar
 const assert = require('assert'), R = require('./redaktion.js'), { DateTime } = require(process.env.LUXON || 'luxon');
 const data = {};
-const kor = (kod, inn = []) => new Function('$', '$input', 'DateTime', kod)(n => { if (!data[n]) throw new Error('saknar ' + n); return { first: () => data[n][0], all: () => data[n] } }, { all: () => inn }, DateTime);
+const kor = (kod, inn = []) => new Function('$', '$input', 'DateTime', kod)(n => { if (!data[n]) throw new Error('saknar ' + n); return { first: () => data[n][0], all: () => data[n] } }, { all: () => inn, first: () => inn[0] }, DateTime);
 const ag = (n, x) => data[n] = [{ json: { content: [{ text: 'Här:\n' + JSON.stringify(x) }] } }];
 data['Tidigare inlägg'] = [{ json: { amne: 'Gammalt', status: 'väntar', typ: 'REELS', planerad_tid: DateTime.now().setZone('Europe/Stockholm').plus({ days: 3 }).toISO(), kontrollera: 'BILDRÄTT SAKNAS: ghd | Skydda håret' } }, { json: { amne: 'Torr', status: 'publicerad', typ: 'CAROUSEL', produkt_id: '416765,395424', planerad_tid: DateTime.now().minus({ days: 5 }).toISO() } }, { json: { amne: 'Uråldrig', status: 'publicerad', typ: 'REELS', produkt_id: '404791', planerad_tid: DateTime.now().minus({ days: 80 }).toISO() } }, { json: { amne: 'Bort', status: 'ersatt', planerad_tid: '2027-01-01' } }];
 data['Marknaden'] = [{ json: { 399257: { marke: 'Color Wow', namn: 'Dream Coat', url: 'https://www.baressoshop.se/har/dream', bild: 'https://www.baressoshop.se/img/p/1/2/12.webp', kategori: 'Leave-in', platser: { 'Leave-in': 1, 'Värmeskydd': 4 } }, 5: { marke: 'Ond', namn: 'x', url: 'https://annan.se/', bild: 'b' } } }];
 data['Egna storsäljare'] = [{ json: { produkt_id: '416765', salda: 9 } }, { json: { produkt_id: '395424', salda: 40 } }];
+// Analytikerns siffror: rätt räknat, saknat är saknat, och för nya inlägg räknas inte med
+const S = require('./siffror.js'), inlagg = (id, typ, dagar, reach, saved, shares, e = {}) => ({ id, caption: 'Text ' + id, media_type: typ === 'REELS' ? 'VIDEO' : typ, media_product_type: typ === 'REELS' ? 'REELS' : 'FEED', timestamp: new Date(Date.now() - dagar * 864e5).toISOString().replace(/\.\d+Z/, '+0000'), comments_count: 1, like_count: 2, ...(reach === null ? {} : { insights: { data: [{ name: 'reach', values: [{ value: reach }] }, { name: 'saved', values: [{ value: saved }] }, ...(shares === null ? [] : [{ name: 'shares', values: [{ value: shares }] }])] } }), ...e });
+data['Instagrams siffror'] = [{ json: { data: [inlagg('1', 'REELS', 10, 2000, 5, 10), inlagg('2', 'REELS', 20, 500, 0, null), inlagg('3', 'REELS', 1, 9999, 9, 9), inlagg('4', 'IMAGE', 30, 100, 1, 0), inlagg('5', 'IMAGE', 40, null), inlagg('6', 'IMAGE', 900, 77777, 1, 1)] } }];
+data['Reels att mäta'] = kor(S.REELS, data['Instagrams siffror']); assert.deepStrictEqual(data['Reels att mäta'].map(x => x.json.id), ['1', '2', '3']);
+data['Räkna siffror'] = kor(S.RAKNA('Instagrams siffror'), [{ json: { data: [{ name: 'ig_reels_avg_watch_time', values: [{ value: 6500 }] }, { name: 'reels_skip_rate', values: [{ value: 41.2 }] }] } }, { json: { error: {} } }, { json: {} }]);
+const sif = data['Räkna siffror'][0].json; assert(sif.antal === 3 && /Reel: 2 inlägg \(FÖR FÅ/.test(sif.siffror) && /räckvidd 1250, delat\/1000 5,/.test(sif.siffror) && /tittartid 6,5 s \| hoppar över 41,2 %/.test(sif.siffror) && /delat\/1000 saknas/.test(sif.siffror) && !/9999|77777/.test(sif.siffror), sif.siffror);
+assert(/inga inlägg med färdiga/.test((() => { const x = data['Instagrams siffror'], y = data['Reels att mäta']; data['Instagrams siffror'] = [{ json: { error: {} } }]; data['Reels att mäta'] = kor(S.REELS, data['Instagrams siffror']); const r = kor(S.RAKNA('Instagrams siffror'), [{ json: {} }])[0].json.siffror; data['Instagrams siffror'] = x; data['Reels att mäta'] = y; return r })()));
 data['Bygg underlag'] = kor(R.UNDERLAG); ag('Agent 0 Produktchefen', ['405518', '416765', '395424', '399257'].map(id => ({ id, varfor: 'Skäl ' + id }))); const u = data['Bygg underlag'][0].json;
 assert(u.underlag.includes('F01') && u.underlag.includes('Gammalt') && !u.underlag.includes('Bort') && !u.underlag.includes('BILDRÄTT') && u.tider.length === 8 && u.storytider.length === 4);
 assert(u.produkter['399257'] && !u.produkter['5'] && /395424: .*egen storsäljare plats 1/.test(u.underlag) && /399257: .*Leave-in plats 1, Värmeskydd plats 4.*P399257/.test(u.underlag) && u.egnaSiffror);
@@ -21,10 +28,13 @@ const k1 = kor(R.KONTROLL1)[0].json; data['Kontroll 1'] = [{ json: k1 }];
 assert.deepStrictEqual(k1.fel.map(x => x.nr), Object.keys(daliga).map((_, i) => i + 4), 'alla dåliga ska fångas och inga bra: ' + JSON.stringify(k1.fel));
 ag('Agent 7 Skaparen rättar', [inl, reel, story, kopia(reel, p => p.amne = 'Film 2'), daliga.pris]);
 data['Kontroll 2'] = kor(R.KONTROLL2); assert.strictEqual(data['Kontroll 2'][0].json.poster.length, 4);
-ag('Agent 8 Slutgranskaren', [{ nr: 1, godkand: true }, { nr: 2, godkand: true }, { nr: 3, godkand: true }, { nr: 4, godkand: false, skal: 'Byt rubrik' }]);
+const P = (o, t, n, s, v) => ({ oppning: o, tydlighet: t, nytta: n, sanning: s, variation: v }), bra = P(2, 2, 1, 2, 1);
+const dom = p => { ag('Agent 8 Slutgranskaren', [{ nr: 1, godkand: true, poang: p, skal: 'x' }, ...[2, 3, 4].map(nr => ({ nr, godkand: true, poang: bra }))]); return kor(R.DOM)[0].json.underkanda.map(x => x.nr) };
+assert.deepStrictEqual(dom(bra), []); for (const p of [P(1, 2, 1, 2, 1), P(2, 2, 2, 0, 2), P(2, 0, 2, 2, 2), P(9, 2, 2, 2, 2), undefined]) assert.deepStrictEqual(dom(p), [1], 'poängkravet: ' + JSON.stringify(p));
+ag('Agent 8 Slutgranskaren', [{ nr: 1, godkand: true, poang: bra }, { nr: 2, godkand: true, poang: bra }, { nr: 3, godkand: true, poang: bra }, { nr: 4, godkand: false, poang: bra, skal: 'Byt rubrik' }]);
 const uk = kor(R.DOM)[0].json.underkanda; assert(uk.length === 1 && uk[0].skal === 'Byt rubrik');
 ag('Agent 9 Sista rättningen', [{ ...uk[0], amne: 'Räddad' }, { ...daliga.pris, nr: 9 }]); data['Kontroll 3'] = kor(R.KONTROLL3); assert.strictEqual(data['Kontroll 3'][0].json.poster.length, 1);
-ag('Agent 10 Granskar igen', []); assert.strictEqual(kor(R.URVAL).length, 3); ag('Agent 10 Granskar igen', [{ nr: 4, godkand: true }]); assert.strictEqual(kor(R.URVAL).length, 4); ag('Agent 10 Granskar igen', []);
+ag('Agent 10 Granskar igen', []); assert.strictEqual(kor(R.URVAL).length, 3); ag('Agent 10 Granskar igen', [{ nr: 4, godkand: true, poang: bra }]); assert.strictEqual(kor(R.URVAL).length, 4); ag('Agent 10 Granskar igen', []);
 const v = data['Välj ut och tidsätt'] = kor(R.URVAL); assert.deepStrictEqual(v.map(x => x.json.amne), ['Film', 'Bra', 'Story']);
 assert(v.every(x => x.json.status === 'utkast' && !x.json.media_url && !x.json.kontrollera.includes('BILDRÄTT') && x.json.kontrollera.includes('Redaktionen: Kunden')));
 assert.strictEqual(new Set(v.map(x => x.json.planerad_tid)).size, 3); assert(v[2].json.caption === ''); assert(v[1].json.produkt_url.endsWith(',https://www.baressoshop.se/har/schampo/torrschampo') && v[0].json.produkt_url === require('./produkter.json')['405518'].url);
@@ -35,4 +45,4 @@ assert.strictEqual(kor(R.DELAR, [])[0].json.bildide, '-');
 assert(v[1].json.kontrollera.includes('Varför produkten: Skäl 416765'));
 ag('Agent 5 Skaparen', []); data['Agent 5 Skaparen'][0].json.content[0].text = 'nej'; assert.throws(() => kor(R.KONTROLL1));
 const f = R.flode(); const namn = new Set(f.nodes.map(n => n.name)); assert.strictEqual(namn.size, f.nodes.length); for (const [a, b] of Object.entries(f.connections)) { assert(namn.has(a)); b.main[0].forEach(x => assert(namn.has(x.node))) }
-assert(!f.nodes.some(n => n.credentials)); console.log('Alla prov gick igenom.', f.nodes.length, 'noder,', Object.keys(daliga).length, 'felaktiga utkast stoppade');
+assert(v.every(x => x.json.kontrollera.includes('| Poäng: 8 av 10 |'))); assert(f.nodes.filter(n => n.credentials).every(n => n.type.endsWith('httpRequest'))); console.log('Alla prov gick igenom.', f.nodes.length, 'noder,', Object.keys(daliga).length, 'felaktiga utkast stoppade');
