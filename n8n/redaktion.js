@@ -7,9 +7,10 @@ const PRODUKTER={...LAGER};for(const [k,v] of Object.entries(FASTA))PRODUKTER[k]
 const SALT=Object.fromEntries($('Egna storsäljare').all().map(x=>x.json).filter(x=>x.produkt_id&&Number(x.salda)>0).map(x=>[String(x.produkt_id),Number(x.salda)])),egen=Object.entries(SALT).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
 const rader=$('Tidigare inlägg').all().map(x=>x.json).filter(r=>r.amne&&!['ersatt','utkast_fel'].includes(r.status));
 rader.sort((a,b)=>new Date(a.planerad_tid)-new Date(b.planerad_tid));
-const nu=DateTime.now().setZone('Europe/Stockholm'), upptagna=new Set(rader.map(r=>DateTime.fromJSDate(new Date(r.planerad_tid)).setZone('Europe/Stockholm').toFormat('yyyy-MM-dd HH:mm')));
+const nu=DateTime.now().setZone('Europe/Stockholm'), dagar=story=>new Set(rader.filter(r=>r.status!=='struken'&&(r.typ==='STORIES')===story).map(r=>DateTime.fromJSDate(new Date(r.planerad_tid)).setZone('Europe/Stockholm').toFormat('yyyy-MM-dd')));
+// Högst ett inlägg eller en Reel per dag, och högst en Story, oavsett klockslag
 const TIDER={1:'18:30',2:'18:30',3:'18:30',4:'18:30',5:'18:30',6:'11:00',7:'18:30'},STORY={1:'12:00',2:'12:00',3:'12:00',4:'12:00',5:'12:00',6:'15:00',7:'12:00'};
-const lediga=(T,n)=>{const ut=[];for(let d=1;d<90&&ut.length<n;d++){const x=nu.plus({days:d}),t=T[x.weekday];if(!t)continue;const s=x.toFormat('yyyy-MM-dd')+' '+t;if(!upptagna.has(s))ut.push(s)}return ut};
+const lediga=(T,n)=>{const ut=[],tagna=dagar(T===STORY);for(let d=2;d<90&&ut.length<n;d++){const x=nu.plus({days:d}),t=T[x.weekday];if(!t)continue;const s=x.toFormat('yyyy-MM-dd');if(!tagna.has(s))ut.push(s+' '+t)}return ut};
 const nyss=new Set(rader.filter(r=>Math.abs(new Date(r.planerad_tid)-Date.now())<14*864e5).flatMap(r=>String(r.produkt_id||'').split(',')).filter(Boolean));
 // Vad har synts, och vad har aldrig synts? Räknas av kod, så att planeraren slipper gissa
 const fonster=rader.filter(r=>r.status!=='struken'&&new Date(r.planerad_tid)>Date.now()-45*864e5),tal=o=>Object.entries(o).sort((a,b)=>b[1]-a[1]).map(([k,v])=>k+' '+v).join(', ')||'inget';
@@ -54,7 +55,7 @@ BILDER (inlagg 3-7 st, story exakt 1): {"typ":"","ton":"rosa|cerise|svart|vit|sa
 Typer: block (färgfält med jättetext, produkt stor på vitt; kräver produkter), vitt (produkt; kräver produkter), kort (produktkort över foto; kräver klipp och produkter), halv (foto över produkt; kräver båda), foto (helsida; kräver klipp), delad (foto över färgfält; kräver klipp), ram (text över inramat foto; kräver klipp), siffra (jättesiffra; kräver klipp och "siffra":"3"), rutnat (kräver 4 klipp och "etiketter":[4 ord]).
 Story ska vara typ block. Samma typ får inte ligga tre gånger i rad.
 SCENER (reel 4-6 st): {"klipp":[nummer,0],"tal":"det rösten säger, högst 170 tecken","rubrik":"bara i första scenen","stil":"versal|mjuk","produkter":["id"] bara i sista scenen}
-Rubrik: högst 2 rader med | emellan, högst 20 tecken per rad, *stjärnor* ger accentfärg. Text: högst 100 tecken. Högst 2 produkter per bild. Caption: första raden står på egna ben, sista är en fråga man vill svara på. Story har tom caption.
+Rubrik: högst 2 rader med | emellan, högst 20 tecken per rad, *stjärnor* ger accentfärg. Text: högst 100 tecken. Högst 2 produkter per bild. Använd aldrig samma klipp två gånger i samma inlägg. Caption: första raden står på egna ben, sista är en fråga man vill svara på. Story har tom caption.
 LANK styrs av innehållet: handlar inlägget om en enda produkt väljer du produkt. Handlar det om flera produkter eller ett råd väljer du den kategori som bäst hjälper den som blivit nyfiken. startsida bara när inget annat passar. Inlägg om elverktyg och parfym visar exakt en produkt och har lank produkt.`;
 
 const ANALYS = "{{ $('Agent A Analytikern').first().json.content.map(c=>c.text||'').join('') }}";
