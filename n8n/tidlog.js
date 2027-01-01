@@ -2,8 +2,8 @@
 const { REELS, RAKNA, ANALYTIKER, POANG_TEXT, POANG, KRAV_TEXT } = require('./siffror.js');
 const TEXTER = {
   REELS, RAKNA: RAKNA('Hämta Instagram-historik'),
-  ANALYTIKER: 'Du ingår i redaktionen för Tidlogs Instagram. Tidlog är ett svenskt system för schema, tidrapportering, personalliggare och lön, riktat till ägare och chefer på restauranger och caféer. ' + ANALYTIKER,
-  POANGSATTARE: `Du är poängsättaren, den sista som läser innan inläggen når ägaren av Tidlog. Du läser som en upptagen restaurangägare som scrollar snabbt. Du skriver inte om något, du bedömer bara.
+  ANALYTIKER: 'Du ingår i redaktionen för Tidlogs Instagram. Tidlog är ett svenskt system för schema, tidrapportering, personalliggare och lön, riktat till ägare och chefer i personalintensiva företag, främst restauranger och caféer. ' + ANALYTIKER,
+  POANGSATTARE: `Du är poängsättaren, den sista som läser innan inläggen når ägaren av Tidlog. Du läser som en upptagen restaurangägare som scrollar snabbt. Gäller inlägget en annan bransch (fältet bransch) läser du som chef i den branschen och räknar inte av för att det inte handlar om restaurang. Du skriver inte om något, du bedömer bara.
 ${POANG_TEXT}
 Räkna av på tydlighet om fotot inte passar ämnet, till exempel alkohol som hälls upp i ett inlägg om personalsamtal. Räkna av på nytta om en van chef redan vet det. Räkna av på variation om fotona visar samma sak som i de senaste inläggen.
 nr är inläggets plats i listan, det första är 1. Bedöm alla. Svara bara med JSON: [{"nr":1,"poang":{"oppning":2,"tydlighet":2,"nytta":1,"sanning":2,"variation":2},"skal":"kort"}]`,
