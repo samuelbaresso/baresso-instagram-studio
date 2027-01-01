@@ -16,7 +16,7 @@ PERSONALLIGGARE PER BRANSCH (Skatteverket): kravet gäller restaurang, bygg, for
 const UNDERLAG = `
 // BRANSCHER: när de tre senaste inläggen av ett format alla handlat om restaurang beställs ett från en annan bransch
 const BFOTO=${JSON.stringify(FOTO)}, BNAMN=${JSON.stringify(NAMN)}, bransch=r=>las(r).bransch||'RESTAURANG';
-const branschfoton=Object.fromEntries(Object.entries(BFOTO).map(([k,v])=>[k,v.match(/\\d{5,9}/g)])); branschfoton.FLERA=Object.values(branschfoton).flat();
+const branschfoton=Object.fromEntries(Object.entries(BFOTO).map(([k,v])=>[k,v.match(/\\d{5,9}/g)])); {const v=Object.values(branschfoton);branschfoton.FLERA=[0,1,2,3,4,5,6].flatMap(i=>v.map(x=>x[i]).filter(Boolean))}
 const ganger=Object.fromEntries(Object.keys(BNAMN).map(k=>[k,raknas.filter(r=>bransch(r)===k).length])), ko=Object.keys(BNAMN).sort((a,b)=>ganger[a]-ganger[b]);
 const dags=t=>{const s=raknas.filter(r=>r.typ===t).slice(0,3);return s.length===3&&s.every(r=>bransch(r)==='RESTAURANG')}, branschkrav={};
 if(nr>0&&dags('REELS')) branschkrav.REELS=ko.shift(); if(lediga.length>nr){const b=ko[0]; for(const t of ['CAROUSEL','STORIES']) if(dags(t)) branschkrav[t]=b}
