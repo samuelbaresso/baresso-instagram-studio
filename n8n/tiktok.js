@@ -1,12 +1,22 @@
 // TikTok via Buffer. Körs efter att en Reel har publicerats på Instagram. Ett fel här påverkar aldrig Instagram eller Facebook.
 const KANAL = { tidlog: '6b380300ff36e1dda277b446', baresso: '6b380765ff36e1dda27818cb' };
 // Spärren skrivs innan filmen skickas. Blir svaret oklart skickas den alltså aldrig en gång till.
+// Reels går ut som film, karuseller och Stories som bildinlägg (TikTok har ingen väg för automatiska Stories). Högst 10 bilder.
 const FORBERED = `const r=$('Hämta inlägget').first().json;
-if($json.id||!r.id||r.status!=='publicerad'||r.typ!=='REELS') return [];
-const url=String(r.media_url||'').split(',')[0].trim(); if(!/^https:\\/\\/\\S+\\.(mp4|mov)$/i.test(url)) return [];
-const taggar=String(r.hashtags||'').trim(), text=String(r.caption||'').trim(), plats=2200-(taggar?taggar.length+2:0);
+if($json.id||!r.id||r.status!=='publicerad') return [];
+const urls=String(r.media_url||'').split(',').map(s=>s.trim()).filter(u=>/^https:\\/\\/\\S+$/i.test(u));
+const filmer=urls.filter(u=>/\\.(mp4|mov)$/i.test(u)), bilder=urls.filter(u=>/\\.(jpe?g|webp|png)$/i.test(u)).slice(0,10), film=!bilder.length&&filmer.length>0;
+if(!film&&!bilder.length) return [];
+const taggar=String(r.hashtags||'').trim(), text=String(r.caption||'').trim()||'AVSLUT', plats=2200-(taggar?taggar.length+2:0);
 const hel=[text.length>plats?text.slice(0,plats-1).trim()+'…':text,taggar].filter(Boolean).join('\\n\\n');
-return [{json:{id:r.id,body:{query:'mutation($i:CreatePostInput!){createPost(input:$i){__typename ... on PostActionSuccess{post{id status}} ... on MutationError{message}}}',variables:{i:{channelId:'KANALID',text:hel,schedulingType:'automatic',mode:'shareNow',assets:[{video:{url,metadata:{thumbnailOffset:2500}}}],metadata:{tiktok:{isAiGenerated:true,isBrandOrganic:true}}}}}}}];`;
+const rubrik=String(r.amne||'').trim(), tiktok={isBrandOrganic:true,isAiGenerated:film};
+if(!film&&rubrik) tiktok.title=rubrik.length>90?rubrik.slice(0,89).trim()+'…':rubrik;
+const assets=film?[{video:{url:filmer[0],metadata:{thumbnailOffset:2500}}}]:bilder.map(url=>({image:{url}}));
+return [{json:{id:r.id,body:{query:'mutation($i:CreatePostInput!){createPost(input:$i){__typename ... on PostActionSuccess{post{id status}} ... on MutationError{message}}}',variables:{i:{channelId:'KANALID',text:hel,schedulingType:'automatic',mode:'shareNow',assets,metadata:{tiktok}}}}}}];`;
+const AVSLUT = { tidlog: 'Läs mer på tidlog.se', baresso: 'Hitta mer på www.baressoshop.se' };
+// En Story-serie skickas en enda gång, när sista delen är ute på Instagram
+const TILL = `const k=$('Kontrollera innehåll').first().json;
+return k.sista===false?[]:[{json:{id:k.id}}];`;
 const TOLKA = `const id=$('Förbered').first().json.id, b=($json.body||{}), p=b.data&&b.data.createPost, post=p&&p.post;
 if(post&&post.id) return [{json:{id,ok:true,post:post.id,body:{query:'query($i:PostInput!){post(input:$i){id status externalLink error{message}}}',variables:{i:{id:post.id}}}}}];
 const varfor=(p&&p.message)||(b.errors&&b.errors[0]&&b.errors[0].message)||($json.error&&($json.error.message||$json.error))||('svar '+($json.statusCode||'saknas'));
@@ -26,7 +36,7 @@ function tiktok(fb, T, konto) {
   ny(N('Anropad av publiceringen'), 'Anropad av publiceringen', 0);
   ny(N('Hämta inlägget'), 'Hämta inlägget', 1);
   const s = ny(N('Redan på Facebook'), 'Redan på TikTok', 2); s.parameters.filters.conditions[0].keyValue = '=TikTok: inlägg {{ $json.id }} påbörjat.'; s.alwaysOutputData = true;
-  kod('Förbered', T.FORBERED.replace('KANALID', T.KANAL[konto]), 3);
+  kod('Förbered', T.FORBERED.replace('KANALID', T.KANAL[konto]).replace('AVSLUT', T.AVSLUT[konto]), 3);
   const logg = (name, v, x, y) => { const l = ny(N('Logga Facebook'), name, x, y); l.parameters.columns.value = { flode: 'tiktok', ...v }; return l };
   logg('Spärra', { niva: 'ok', meddelande: "=TikTok: inlägg {{ $('Förbered').first().json.id }} påbörjat." }, 4);
   kod('Hämta tillbaka', "return $('Förbered').all();", 5);
@@ -41,14 +51,17 @@ function tiktok(fb, T, konto) {
   rad.slice(1).forEach((b, i) => led(rad[i], b)); led('Togs den emot', 'Logga TikTok', 1);
   return { nodes, connections: con };
 }
-// Kopplar in TikTok bredvid Facebook i publiceringsflödet
-function kopplaIn(pub, flodesid) {
-  const w = JSON.parse(JSON.stringify(pub)), f = w.nodes.find(n => n.name === 'Lägg ut på Facebook också');
-  if (w.nodes.some(n => n.name === 'Lägg ut på TikTok också')) throw new Error('redan inkopplat');
-  const t = JSON.parse(JSON.stringify(f)); t.id = crypto.randomUUID(); t.name = 'Lägg ut på TikTok också'; t.position = [f.position[0], f.position[1] + 180]; t.onError = 'continueRegularOutput';
-  t.parameters.workflowId = { __rl: true, mode: 'id', value: flodesid }; t.parameters.options = { waitForSubWorkflow: false }; w.nodes.push(t);
-  const u = w.connections['Till Facebook'].main[0]; if (u.length !== 1) throw new Error('oväntad koppling'); u.push({ node: t.name, type: 'main', index: 0 }); return w;
+// Kopplar in TikTok efter Logga publicerad, bredvid Facebook. Går att köra på ett flöde där det redan är inkopplat.
+function kopplaIn(pub, flodesid, T) {
+  const w = JSON.parse(JSON.stringify({ nodes: pub.nodes, connections: pub.connections })), egna = ['Lägg ut på TikTok också', 'Till TikTok'];
+  w.nodes = w.nodes.filter(n => !egna.includes(n.name)); egna.forEach(n => delete w.connections[n]);
+  for (const c of Object.values(w.connections)) c.main = c.main.map(u => (u || []).filter(x => !egna.includes(x.node)));
+  const f = w.nodes.find(n => n.name === 'Lägg ut på Facebook också'), tf = w.nodes.find(n => n.name === 'Till Facebook');
+  const t = JSON.parse(JSON.stringify(f)); t.id = crypto.randomUUID(); t.name = egna[0]; t.position = [f.position[0], f.position[1] + 360]; t.onError = 'continueRegularOutput';
+  t.parameters.workflowId = { __rl: true, mode: 'id', value: flodesid }; t.parameters.options = { waitForSubWorkflow: false };
+  w.nodes.push(t, { parameters: { jsCode: T.TILL }, id: crypto.randomUUID(), name: egna[1], type: 'n8n-nodes-base.code', typeVersion: 2, position: [tf.position[0], tf.position[1] + 360] });
+  w.connections['Logga publicerad'].main[0].push({ node: egna[1], type: 'main', index: 0 }); w.connections[egna[1]] = { main: [[{ node: egna[0], type: 'main', index: 0 }]] }; return w;
 }
-const TEXTER = { KANAL, FORBERED, TOLKA, RESULTAT };
+const TEXTER = { KANAL, AVSLUT, TILL, FORBERED, TOLKA, RESULTAT };
 module.exports = { TEXTER, tiktok, kopplaIn };
 if (require.main === module) require('fs').writeFileSync(__dirname + '/tiktok.json', JSON.stringify({ TEXTER, TIKTOK: tiktok.toString(), KOPPLA: kopplaIn.toString() }));
