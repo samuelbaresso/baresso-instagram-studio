@@ -5,20 +5,26 @@ const f = (rad, redan = {}) => kor(T.FORBERED, { $: nod({ 'Hämta inlägget': ra
 let u = f(r)[0].json; A.equal(u.body.variables.i.text, 'Hej\n"citat"\n\n#a #b'); A.equal(u.body.variables.i.mode, 'shareNow'); A(u.body.variables.i.metadata.tiktok.isAiGenerated);
 A.deepEqual(f(r, { id: 3 }), [], 'redan skickad'); for (const x of [{ status: 'godkänd' }, { media_url: '' }, { media_url: 'http://x.se/a.jpg' }, { media_url: null }, { id: undefined }]) A.deepEqual(f({ ...r, ...x }), []);
 u = f({ ...r, caption: 'x'.repeat(3000) })[0].json.body.variables.i.text; A(u.length <= 2200 && u.endsWith('#a #b'));
-const bild = x => f({ ...r, ...x })[0].json.body.variables.i;
-u = bild({ typ: 'CAROUSEL', amne: 'Ämne', media_url: 'https://x.se/1.jpg, https://x.se/2.jpg' }); A.deepEqual(u.assets, [{ image: { url: 'https://x.se/1.jpg' } }, { image: { url: 'https://x.se/2.jpg' } }]); A.equal(u.metadata.tiktok.title, 'Ämne'); A.equal(u.metadata.tiktok.isAiGenerated, false);
-u = bild({ typ: 'STORIES', amne: 'x'.repeat(120), caption: '', hashtags: '', media_url: 'https://x.se/1.jpg' }); A.equal(u.text, 'AVSLUT'); A(u.metadata.tiktok.title.length <= 90);
-A.equal(bild({ media_url: Array(12).fill('https://x.se/1.jpg').join() }).assets.length, 10); A.equal(bild({ typ: 'STORIES', media_url: 'https://x.se/1.mp4' }).assets.length, 1);
+A.equal(f(r)[0].json.musik, false); A.equal(f({ ...r, caption: 'Svep till ditt hår' })[0].json.body.variables.i.text.slice(0, 4), 'Svep', 'Reels ändras inte');
+const bild = x => f({ ...r, ...x })[0].json, TVA = 'https://x.se/1.jpg, https://x.se/2.jpg';
+u = bild({ typ: 'CAROUSEL', amne: 'Ämne', media_url: TVA, caption: 'Hej. Svep till ditt hår, så ser du. Bläddra och se vyerna. Bläddra för räkneexemplet. Vi svepte.' });
+A(u.musik && /^tiktok-KONTO-7-\d{12}$/.test(u.bygg.inputs.id) && u.url.endsWith('/' + u.bygg.inputs.id + '.mp4')); A.equal(u.bygg.inputs.bilder, 'https://x.se/1.jpg,https://x.se/2.jpg');
+A.equal(u.body.variables.i.text, 'Hej. Leta efter ditt hår, så ser du. Se vyerna. Se räkneexemplet. Vi svepte.\n\n#a #b'); A.deepEqual(u.body.variables.i.assets, [{ video: { url: u.url, metadata: { thumbnailOffset: 500 } } }]); A(!u.body.variables.i.metadata.tiktok.title && u.body.variables.i.metadata.tiktok.isAiGenerated === false);
+A.deepEqual(u.reserv.variables.i.assets, [{ image: { url: 'https://x.se/1.jpg' } }, { image: { url: 'https://x.se/2.jpg' } }]); A.equal(u.reserv.variables.i.metadata.tiktok.title, 'Ämne'); A(u.reserv.variables.i.text.includes('Svep till'));
+u = bild({ typ: 'STORIES', amne: 'x'.repeat(120), caption: '', hashtags: '', media_url: 'https://x.se/1.jpg' }); A(u.body.variables.i.text.endsWith('\n\nAVSLUT')); A(u.reserv.variables.i.metadata.tiktok.title.length <= 90);
+A.equal(bild({ media_url: Array(12).fill('https://x.se/1.jpg').join() }).reserv.variables.i.assets.length, 10); A.equal(bild({ typ: 'STORIES', media_url: 'https://x.se/1.mp4' }).musik, false);
+const valj = (json, run) => kor(T.VALJ, { $: nod({ 'Förbered': { id: 7, body: 'F', reserv: 'B' } }), $json: json, $runIndex: run })[0].json;
+A.equal(valj({ statusCode: 200 }, 0).body, 'F'); A.equal(valj({ statusCode: 404 }, 0).klar, false); A.equal(valj({ error: 'x' }, 10).klar, false); A.equal(valj({ statusCode: 404 }, 11).body, 'B');
 const till = k => kor(T.TILL, { $: nod({ 'Kontrollera innehåll': k }) }); A.equal(till({ id: 1 })[0].json.id, 1); A.equal(till({ id: 1, sista: true }).length, 1); A.equal(till({ id: 1, sista: false }).length, 0);
 const t = json => kor(T.TOLKA, { $: nod({ 'Förbered': { id: 7 } }), $json: json })[0].json;
 A(t({ body: { data: { createPost: { post: { id: 'p' } } } } }).ok); A(/fullt/.test(t({ body: { data: { createPost: { message: 'fullt' } } } }).meddelande)); A(/nej/.test(t({ body: { errors: [{ message: 'nej' }] } }).meddelande)); A(/tog slut/.test(t({ error: { message: 'tog slut' } }).meddelande)); A(!t({ statusCode: 500 }).ok);
 const s = p => kor(T.RESULTAT, { $: nod({ 'Förbered': { id: 7 } }), $json: { body: { data: { post: p } } } })[0].json;
 A.equal(s({ status: 'sent', externalLink: 'L' }).meddelande, 'TikTok: inlägg 7 publicerades. L'); A(!s({ status: 'error', error: { message: 'x' } }).ok); A(/inte bekräftat/.test(s({ status: 'sending' }).meddelande)); A(/inte bekräftat/.test(s(null).meddelande));
 const fb = { nodes: ['Anropad av publiceringen', 'Hämta inlägget', 'Redan på Facebook', 'Logga Facebook', 'Gick det fel', 'Visa felet i schemat'].map(name => ({ name, type: 't', position: [0, 0], parameters: { filters: { conditions: [{}] }, columns: { value: {} }, conditions: {} } })) };
-const w = tiktok(fb, T, 'baresso'); A.equal(w.nodes.length, 16); A(JSON.stringify(w).includes(T.KANAL.baresso) && !JSON.stringify(w).includes(T.KANAL.tidlog));
+const w = tiktok(fb, T, 'baresso'); A.equal(w.nodes.length, 22); A(JSON.stringify(w).includes(T.KANAL.baresso) && !JSON.stringify(w).includes(T.KANAL.tidlog));
 const namn = new Set(w.nodes.map(n => n.name)); for (const [k, v] of Object.entries(w.connections)) { A(namn.has(k)); v.main.flat().forEach(x => A(namn.has(x.node))) }
-A.deepEqual(w.connections['Togs den emot'].main.map(a => a[0].node), ['Vänta på TikTok', 'Logga TikTok']);
+A.deepEqual(w.connections['Ska ha musik'].main.map(a => a[0].node), ['Starta filmbygget', 'Skicka till Buffer']); A.deepEqual(w.connections['Filmen klar'].main.map(a => a[0].node), ['Skicka till Buffer', 'Vänta på filmen']); A.deepEqual(w.connections['Togs den emot'].main.map(a => a[0].node), ['Vänta på TikTok', 'Logga TikTok']);
 const L = x => ({ main: [[{ node: x }]] }), pub = { nodes: ['Logga publicerad', 'Till Facebook', 'Lägg ut på Facebook också'].map(name => ({ name, position: [0, 0], parameters: {} })), connections: { 'Logga publicerad': L('Till Facebook'), 'Till Facebook': L('Lägg ut på Facebook också') } };
 const en = kopplaIn(pub, 'X', T), tva = kopplaIn(en, 'X', T); for (const q of [en, tva]) { A.equal(q.nodes.length, 5); A.deepEqual(q.connections['Logga publicerad'].main[0].map(x => x.node), ['Till Facebook', 'Till TikTok']); A.equal(q.connections['Till Facebook'].main[0].length, 1); A.equal(q.connections['Till TikTok'].main[0][0].node, 'Lägg ut på TikTok också') }
-A(JSON.stringify(w).includes('www.baressoshop.se') && !JSON.stringify(w).includes('AVSLUT'));
+A(JSON.stringify(w).includes('www.baressoshop.se') && !/AVSLUT|KONTO|KANALID/.test(JSON.stringify(w)) && JSON.stringify(w).includes('tiktok-baresso-'));
 console.log('tiktok ok');
